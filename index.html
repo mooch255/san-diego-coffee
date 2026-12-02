@@ -78,6 +78,8 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Lora:wght@400;600&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,500&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Lora:wght@400;600&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Lora:wght@400;600&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,500&display=swap"></noscript>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/base.css">
     <style>
         :root {
             --espresso: #3D2817;
@@ -194,10 +196,12 @@
 
         .header-brand {
             display: flex;
-            flex-direction: column;
             align-items: center;
+            gap: 0.8rem;
             grid-column: 2;
+            text-decoration: none;
         }
+        .header-brand-text { display: flex; flex-direction: column; align-items: center; }
 
         /* ── "ROASTERS · CAFES · COMMUNITY" eyebrow with flanking rules */
         .header-eyebrow {
@@ -368,72 +372,10 @@
             background: rgba(196,167,125,0.13);
         }
 
-        /* ── Nav Backdrop ────────────────────────────────────────────── */
-        .nav-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(20, 10, 4, 0.55);
-            z-index: var(--z-backdrop);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.32s ease, visibility 0s linear 0.32s;
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-        }
+/* Drawer top bar */
+        
 
-        .nav-backdrop.open {
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.32s ease, visibility 0s linear 0s;
-        }
-
-        /* ── Nav Drawer ──────────────────────────────────────────────── */
-        .nav-dropdown {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: 82%;
-            max-width: 300px;
-            background: linear-gradient(160deg, #241308 0%, #1A0D06 100%);
-            border-top: 3px solid var(--accent-red);
-            border-left: 1px solid rgba(196,167,125,0.18);
-            z-index: var(--z-drawer);
-            transform: translateX(100%);
-            visibility: hidden;
-            transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-                        visibility 0s linear 0.32s;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            box-shadow: -8px 0 40px rgba(0,0,0,0.5);
-        }
-
-        .nav-dropdown.open {
-            transform: translateX(0);
-            visibility: visible;
-            transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-                        visibility 0s linear 0s;
-        }
-
-        /* Drawer top bar */
-        .nav-drawer-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.1rem 1.5rem 1rem;
-            border-bottom: 1px solid rgba(196,167,125,0.12);
-            border-top: 1px solid rgba(196,167,125,0.2);
-            flex-shrink: 0;
-        }
-
-        .nav-drawer-label {
-            font-size: 0.58rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(196,167,125,0.75);
-        }
+        
 
         .nav-drawer-site-name {
             font-family: 'Playfair Display', serif;
@@ -448,92 +390,29 @@
             color: #EDE0CC;
         }
 
-        .nav-drawer-close {
-            background: none;
-            border: 1px solid rgba(196,167,125,0.28);
-            color: rgba(196,167,125,0.75);
-            cursor: pointer;
-            font-size: 1rem;
-            line-height: 1;
-            padding: 0.35rem 0.65rem;
-            transition: border-color 0.18s, color 0.18s, background 0.18s;
-            font-family: inherit;
-        }
+        
 
-        .nav-drawer-close:hover {
-            border-color: var(--latte);
-            color: var(--latte);
-            background: rgba(196,167,125,0.08);
-        }
+        
 
         /* Drawer links */
-        .nav-dropdown a {
-            display: block;
-            padding: 1.05rem 1.5rem;
-            color: rgba(196,167,125,0.72);
-            text-decoration: none;
-            font-family: 'Libre Franklin', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            border-bottom: 1px solid rgba(196,167,125,0.08);
-            transition: background 0.15s, color 0.15s, padding-left 0.15s;
-        }
+        
 
-        .nav-dropdown > a:last-child { border-bottom: none; }
+        
 
-        .nav-dropdown a:hover {
-            background: rgba(196,167,125,0.07);
-            color: var(--latte);
-            padding-left: 1.85rem;
-        }
+        
 
-        .nav-dropdown a.active {
-            color: var(--latte);
-            background: rgba(184, 92, 56, 0.16);
-        }
+        
 
-        .nav-dropdown > a:last-of-type { border-bottom: none; }
+        
 
         /* ── Nav Social Footer ───────────────────────────────────────── */
-        .nav-social {
-            margin-top: auto;
-            padding: 1.2rem 1.5rem 1.5rem;
-            border-top: 1px solid rgba(196,167,125,0.2);
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            flex-shrink: 0;
-            background: rgba(0,0,0,0.15);
-        }
-        .nav-social-label {
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(196,167,125,0.75);
-        }
-        .nav-social-icons { display: flex; gap: 0.65rem; }
-        .nav-social .nav-social-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 2.6rem;
-            height: 2.6rem;
-            padding: 0;
-            border: 1px solid rgba(196,167,125,0.2);
-            transition: transform 0.18s, border-color 0.18s, background 0.18s;
-            text-decoration: none;
-        }
-        .nav-social .nav-social-icon.reddit { color: #FF4500; }
-        .nav-social .nav-social-icon.instagram { color: #E1306C; }
-        .nav-social .nav-social-icon:hover {
-            transform: scale(1.08);
-            border-color: rgba(196,167,125,0.45);
-            background: rgba(196,167,125,0.08);
-            padding-left: 0;
-        }
+        
+        
+        
+        
+        
+        
+        
 
         .community-link:hover {
             background: #a04a28;
@@ -711,13 +590,6 @@
             background: rgba(196,167,125,0.08);
         }
 
-        /* Roaster Stories is in the header nav at >=1120px, so this button would be
-           a duplicate sitting next to the primary CTA. Below 1120px the header nav
-           is hidden and this is the only path to it outside the drawer — so it stays
-           on mobile. Don't delete the element; the breakpoints do the work. */
-        @media (min-width: 1120px) {
-            .hero-cta-secondary { display: none; }
-        }
 
         /* CTA button — pointer events back on */
         .hero-cta {
@@ -1151,30 +1023,14 @@
         @media (max-width: 600px) { .news-grid { grid-template-columns: 1fr; } }
 
         /* ── Minimal Footer ──────────────────────────────────────────── */
-        footer {
-            background: var(--espresso);
-            color: rgba(196,167,125,0.85);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 1.5rem 2rem;
-            border-top: 1px solid rgba(196,167,125,0.12);
-            font-size: 0.75rem;
-        }
+        
 
-        footer a {
-            color: var(--latte);
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.2s;
-        }
+        
 
-        footer a:hover { color: #EDE0CC; }
+        
 
-        .footer-sep { opacity: 0.4; margin: 0 0.4rem; }
-        .footer-row { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; }
+        
+        
 
         /* Responsive Design */
         @media (max-width: 768px) {
@@ -1496,10 +1352,7 @@
            Added site-wide 2026-07-15. Keep LAST in this stylesheet: media
            queries add no specificity, so these rely on source order to win.
            ──────────────────────────────────────────────────────────────── */
-        :focus-visible {
-            outline: 2px solid var(--accent-red, #B85C38);
-            outline-offset: 2px;
-        }
+        
 
         /* Motion is opt-out. Every resting state on this page is already
            correct, so collapsing durations is safe. */
@@ -1513,21 +1366,22 @@
         }
 
     </style>
+    <link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
     <nav class="nav-dropdown" id="navDropdown" aria-label="Site navigation">
         <div class="nav-drawer-header">
-            <span class="nav-drawer-label">Menu</span>
-            <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close navigation">✕</button>
+            <span class="nav-drawer-brand"><img src="/images/brand/bag-96.webp" alt="" width="28" height="34"><span><em>San Diego</em><br><strong>Specialty Coffee</strong></span></span>
+            <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <a href="index.html" class="active">Home</a>
-        <a href="map.html">Explore Map</a>
-        <a href="submit.html">Add a Spot</a>
-        <a href="roaster-highlights.html">Roaster Stories</a>
-        <a href="blog.html">Blog</a>
-        <a href="news.html">News &amp; Events</a>
-        <a href="guides.html">Guides</a>
-        <a href="about.html">About</a>
+        <a href="/index.html" class="active" aria-current="page">Home</a>
+        <a href="/map.html">Explore Map</a>
+        <a href="/submit.html">Add a Spot</a>
+        <a href="/roaster-highlights.html">Roaster Stories</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/news.html">News &amp; Events</a>
+        <a href="/guides.html">Guides</a>
+        <a href="/about.html">About</a>
         <div class="nav-social">
             <span class="nav-social-label">Follow Us</span>
             <div class="nav-social-icons">
@@ -1554,19 +1408,21 @@
                 <a href="roaster-highlights.html" class="nav-btn secondary">Roaster Stories</a>
                 <a href="blog.html" class="nav-btn secondary">Blog</a>
             </nav>
-            <div class="header-brand">
+            <a href="/index.html" class="header-brand" aria-label="San Diego Specialty Coffee home">
+                <span class="header-brand-text">
                 <div class="header-eyebrow">
                     <span class="header-eyebrow-line"></span>
                     <span class="header-eyebrow-text">Roasters · Cafes · Community</span>
                     <span class="header-eyebrow-line"></span>
                 </div>
                 <div class="logo"><em>San Diego</em> <strong>Specialty Coffee</strong></div>
-            </div>
+                </span>
+            </a>
             <div class="header-actions">
-                <button class="nav-toggle" id="navToggle" aria-label="Navigation menu" aria-expanded="false">
-                    <span class="nav-toggle-icon">≡</span>
-                    <span class="nav-toggle-label">Menu</span>
-                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDropdown">
+                <span class="nav-toggle-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
             </div>
         </div>
     </header>
@@ -1593,26 +1449,9 @@
 
 
 
-                <div class="hero-stats">
-                    <a href="map.html" class="hero-stat" id="heroStatTotal">
-                        <div class="hero-stat-num" id="heroTotal">—</div>
-                        <div class="hero-stat-label">Locations</div>
-                    </a>
-                    <div class="hero-stat-divider"></div>
-                    <a href="map.html?filter=roasters" class="hero-stat" id="heroStatRoasters">
-                        <div class="hero-stat-num" id="heroRoasters">—</div>
-                        <div class="hero-stat-label">Roasters</div>
-                    </a>
-                    <div class="hero-stat-divider"></div>
-                    <a href="map.html?filter=cafes" class="hero-stat" id="heroStatCafes">
-                        <div class="hero-stat-num" id="heroCafes">—</div>
-                        <div class="hero-stat-label">Specialty Cafes</div>
-                    </a>
-                </div>
-
                 <div class="hero-cta-group">
                     <a href="map.html" class="hero-cta" id="fullMapBtn">
-                        Explore the Full Map
+                        <span>Explore The Map</span>
                         <span class="hero-cta-arrow">→</span>
                     </a>
                     <a href="roaster-highlights.html" class="hero-cta-secondary">
@@ -1624,12 +1463,54 @@
 
     </section>
 
+    <!-- Browse shortcuts: the brand illustration kit as category tiles -->
+    <section class="browse-section" aria-label="Browse the directory">
+        <div class="container">
+            <div class="browse-grid">
+                <a href="map.html?filter=cafes" class="browse-tile">
+                    <img src="/images/brand/cup-160.webp" alt="" width="149" height="160" loading="lazy">
+                    <span class="browse-text">
+                        <span class="browse-title">Specialty Cafes</span>
+                        <span class="browse-meta"><span id="browseCafeCount">—</span> cafes on the map</span>
+                    </span>
+                </a>
+                <a href="map.html?filter=roasters" class="browse-tile">
+                    <img src="/images/brand/bag-160.webp" alt="" width="131" height="160" loading="lazy">
+                    <span class="browse-text">
+                        <span class="browse-title">Roasters</span>
+                        <span class="browse-meta"><span id="browseRoasterCount">—</span> local roasters</span>
+                    </span>
+                </a>
+                <a href="guides.html" class="browse-tile">
+                    <img src="/images/brand/grinder-160.webp" alt="" width="65" height="160" loading="lazy">
+                    <span class="browse-text">
+                        <span class="browse-title">Guides</span>
+                        <span class="browse-meta">Neighborhood picks</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- SEO intro: crawlable copy + internal links to discovery pages -->
     <section class="intro-section">
         <div class="container">
             <h2 class="intro-heading">Find the Best Coffee in San Diego</h2>
             <p class="intro-text">San Diego's specialty coffee scene has quietly become one of the most exciting in the country: a deep, growing bench of independent roasters and neighborhood cafes that rewards anyone willing to explore it. This is the directory we wished existed, 200+ spots gathered in one place with the details that actually matter. Roast style, coffee details, amenities, bean reviews, and more. Start with our guide to the <a href="/guides/best-coffee-san-diego">best coffee in San Diego</a>, browse every <a href="guides.html#neighborhoods">neighborhood guide</a>, or explore the full <a href="map.html">interactive map</a>.</p>
-            <p class="intro-text">Or jump straight to coffee in <a href="/neighborhoods/north-park">North Park</a>, <a href="/neighborhoods/downtown">Downtown</a>, <a href="/neighborhoods/encinitas">Encinitas</a>, <a href="/neighborhoods/carlsbad">Carlsbad</a>, <a href="/neighborhoods/oceanside">Oceanside</a>, <a href="/neighborhoods/pacific-beach">Pacific Beach</a>, <a href="/neighborhoods/ocean-beach">Ocean Beach</a>, <a href="/neighborhoods/barrio-logan">Barrio Logan</a>, and <a href="guides.html#neighborhoods">every other neighborhood</a>.</p>
+            <div class="hood-chips-wrap">
+                <p class="hood-chips-label">Jump to a neighborhood</p>
+                <ul class="hood-chips">
+                    <li><a href="/neighborhoods/north-park">North Park</a></li>
+                    <li><a href="/neighborhoods/downtown">Downtown</a></li>
+                    <li><a href="/neighborhoods/encinitas">Encinitas</a></li>
+                    <li><a href="/neighborhoods/carlsbad">Carlsbad</a></li>
+                    <li><a href="/neighborhoods/oceanside">Oceanside</a></li>
+                    <li><a href="/neighborhoods/pacific-beach">Pacific Beach</a></li>
+                    <li><a href="/neighborhoods/ocean-beach">Ocean Beach</a></li>
+                    <li><a href="/neighborhoods/barrio-logan">Barrio Logan</a></li>
+                    <li><a href="guides.html#neighborhoods" class="hood-chip-all">All neighborhoods →</a></li>
+                </ul>
+            </div>
         </div>
     </section>
 
@@ -1689,34 +1570,73 @@
         </div>
     </section>
 
+    <!-- Community: the full SD Coffee Beans illustration -->
+    <section class="community-section">
+        <div class="container community-inner">
+            <img class="community-art" src="/images/brand/scene-640.webp" srcset="/images/brand/scene-640.webp 640w, /images/brand/scene-1200.webp 1200w" sizes="(max-width: 600px) 80vw, 460px" alt="Illustration of a hand grinder, a bag of SD Coffee Beans and a blue espresso glass" width="640" height="446" loading="lazy">
+            <div class="community-copy">
+                <p class="community-eyebrow">Built by the community</p>
+                <h2 class="community-title">Made with r/SanDiegoCoffeeBeans</h2>
+                <p class="community-text">Every spot here was suggested, visited and vetted by San Diego coffee people. Know a great one we're missing, or a detail that's out of date?</p>
+                <div class="community-actions">
+                    <a href="submit.html" class="btn btn-primary">Add a spot</a>
+                    <a href="https://reddit.com/r/SanDiegoCoffeeBeans" target="_blank" rel="noopener" class="btn btn-outline">Join on Reddit</a>
+                    <a href="https://www.instagram.com/sdcoffeebeans/" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     </main>
 
     <!-- Footer -->
-    <style>
-    .footer-subscribe { flex-direction: column; gap: 0.5rem; margin-bottom: 0.85rem; }
-    .nl-form { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; width: 100%; max-width: 420px; margin: 0 auto; }
-    .nl-label { font-size: 0.9rem; color: rgba(196,167,125,0.9); }
-    .nl-input-wrap { display: flex; gap: 0.5rem; width: 100%; }
-    .nl-input-wrap input[type=email] { flex: 1; min-width: 0; padding: 0.55rem 0.7rem; border: 1px solid rgba(196,167,125,0.4); border-radius: 4px; background: rgba(255,255,255,0.06); color: #EDE0CC; font-size: 0.95rem; }
-    .nl-input-wrap input[type=email]::placeholder { color: var(--latte); }
-    .nl-input-wrap button { padding: 0.55rem 1rem; background: var(--accent-red, #B85C38); color: #fff; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .nl-input-wrap button:disabled { opacity: 0.6; cursor: default; }
-    .nl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .nl-msg { font-size: 0.85rem; min-height: 1em; }
-    .nl-msg.ok { color: #9BD0A0; }
-    .nl-msg.err { color: #E4A08A; }
-    </style>
-    <footer>
-        <div class="footer-row footer-subscribe">
-          <form class="nl-form" novalidate>
-            <label for="nlEmail" class="nl-label">Get occasional SD coffee news &amp; events:</label>
-            <div class="nl-input-wrap">
-              <input type="email" id="nlEmail" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
-              <input type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-hp">
-              <button type="submit">Subscribe</button>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="/images/brand/bag-160.webp" alt="" width="69" height="84" loading="lazy">
+                <div>
+                    <p class="footer-wordmark"><em>San Diego</em> <strong>Specialty Coffee</strong></p>
+                    <p class="footer-tagline">An independent, community-built guide to San Diego's specialty cafes and roasters, from <a href="https://reddit.com/r/SanDiegoCoffeeBeans" target="_blank" rel="noopener">r/SanDiegoCoffeeBeans</a>.</p>
+                </div>
             </div>
-            <span class="nl-msg" role="status" aria-live="polite"></span>
-          </form>
+            <nav aria-label="Footer">
+                <p class="footer-heading">Explore</p>
+                <ul class="footer-links">
+                    <li><a href="/map.html">Map</a></li>
+                    <li><a href="/guides.html">Guides</a></li>
+                    <li><a href="/roaster-highlights.html">Roaster Stories</a></li>
+                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="/news.html">News &amp; Events</a></li>
+                    <li><a href="/submit.html">Add a Spot</a></li>
+                    <li><a href="/about.html">About</a></li>
+                </ul>
+            </nav>
+            <div>
+                <p class="footer-heading">Newsletter</p>
+                <form class="nl-form" novalidate>
+                    <label for="nlEmail" class="nl-label">Occasional San Diego coffee news, openings and events.</label>
+                    <div class="nl-input-wrap">
+                        <input type="email" id="nlEmail" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+                        <input type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-hp">
+                        <button type="submit">Subscribe</button>
+                    </div>
+                    <span class="nl-msg" role="status" aria-live="polite"></span>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-meta">
+                <span>© 2026 sandiegocoffee.co</span>
+                <span class="footer-sep">·</span>
+                <span><span id="footerCount">214</span> locations and counting</span>
+                <span class="footer-sep">·</span>
+                <a href="/privacy.html">Privacy</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://reddit.com/r/SanDiegoCoffeeBeans" target="_blank" rel="noopener" aria-label="r/SanDiegoCoffeeBeans on Reddit"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></a>
+                <a href="https://www.instagram.com/sdcoffeebeans/" target="_blank" rel="noopener" aria-label="@sdcoffeebeans on Instagram"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+            </div>
         </div>
         <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -1737,7 +1657,7 @@
                 body: JSON.stringify({ submissionType: 'newsletter', email: email, website_hp: form.querySelector('input[name=website_hp]').value, source: window.location.pathname })
               });
               if (!res.ok) throw new Error('bad response');
-              msg.textContent = "Thanks — you're on the list! ☕"; msg.className = 'nl-msg ok';
+              msg.textContent = "Thanks, you're on the list!"; msg.className = 'nl-msg ok';
               form.reset();
             } catch (err) {
               msg.textContent = 'Something went wrong. Try again.'; msg.className = 'nl-msg err';
@@ -1747,16 +1667,6 @@
           });
         });
         </script>
-        <div class="footer-row">
-            <a href="https://reddit.com/r/SanDiegoCoffeeBeans" target="_blank">r/SanDiegoCoffeeBeans</a>
-            <span class="footer-sep">·</span>
-            <a href="https://www.instagram.com/sdcoffeebeans/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.3rem;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>@sdcoffeebeans</a>
-        </div>
-        <div class="footer-row">
-            <span id="footerCount">150+</span>&nbsp;locations and counting
-            <span class="footer-sep">·</span>
-            <a href="privacy.html">Privacy Policy</a>
-        </div>
     </footer>
 
     <script src="locations.js" defer></script>
@@ -1836,9 +1746,12 @@
             const total    = locations.length;
 
             // Hero stats (instant)
-            document.getElementById('heroTotal').textContent = total;
-            document.getElementById('heroRoasters').textContent = roasters;
-            document.getElementById('heroCafes').textContent = cafes;
+            const ht = document.getElementById('heroTotal');
+            if (ht) ht.textContent = total;
+            const bc = document.getElementById('browseCafeCount');
+            if (bc) bc.textContent = cafes;
+            const br = document.getElementById('browseRoasterCount');
+            if (br) br.textContent = roasters;
 
             // Footer
             const fc = document.getElementById('footerCount');
@@ -2027,7 +1940,7 @@
                 const isRoaster = info.type === 'roaster';
                 const isOnline = loc.basicInfo?.onlineOnly || loc.customFlags?.onlineOnly;
                 const name = info.name || 'Unknown';
-                const neighborhood = info.neighborhood || info.address?.city || '';
+                const neighborhood = isOnline ? 'Online' : (loc.coffeeDetails?.neighborhood || info.address?.city || '');
                 const addedLabel = formatAddedDate(loc.metadata?.importDate);
                 const isNew = (new Date() - item.date) < 14 * 86400000;
                 const initials = getInitials(name);

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   sandiegocoffee.co design tokens
+   Single source of truth for color, type, spacing, radius, shadow, motion.
+   Loaded on every page BEFORE the page's own <style>, so a page can still
+   override a token locally while it is being migrated.
+   ========================================================================== */
+
+:root {
+  /* ── Brand palette (unchanged values from the original pages) ───────────── */
+  --espresso:       #3D2817;
+  --espresso-deep:  #2A1508;   /* header bar */
+  --espresso-ink:   #1A0D06;   /* drawer / darkest surfaces */
+  --coffee-brown:   #6B4E3D;
+  --warm-brown:     #5C4033;
+  --latte:          #C4A77D;
+  --foam:           #EDE0CC;   /* light text on dark */
+  --cream:          #F8F5F0;
+  --warm-white:     #FDFBF8;
+  --white:          #FFFFFF;
+  --light-tan:      #E8DED2;
+  --accent-red:     #B85C38;   /* terracotta: primary action */
+  --accent-red-ink: #9E4426;   /* terracotta for small text (AA on cream) */
+
+  /* From the SD Coffee Beans illustration kit */
+  --sd-blue:        #2F5AA8;   /* the cup: cafes + "open now" */
+  --sd-blue-soft:   #A8CBE4;
+  --sd-blue-tint:   #EAF2F9;
+  --grinder-wood:   #B87D45;   /* the grinder: roasters */
+  --grinder-tint:   #F5EBDF;
+  --bag-tag:        #EBD9B4;   /* the bag label */
+
+  /* ── Text ───────────────────────────────────────────────────────────────── */
+  --text:           #2B1D12;
+  --text-secondary: #6B5E52;   /* 5.9:1 on cream */
+  --text-muted:     #74695E;   /* 4.9:1 on cream: smallest allowed body text */
+
+  /* ── Lines ──────────────────────────────────────────────────────────────── */
+  --border-subtle:  #E8DED2;
+  --border-strong:  #D4C6B4;
+
+  /* ── Type ───────────────────────────────────────────────────────────────── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-read:    'Lora', Georgia, serif;          /* long-form reading only */
+
+  --fs-eyebrow: 0.68rem;   /* uppercase labels */
+  --fs-xs:      0.78rem;
+  --fs-sm:      0.875rem;
+  --fs-base:    1rem;
+  --fs-lg:      1.125rem;
+  --fs-xl:      clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl:     clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --fs-3xl:     clamp(2.1rem, 1.6rem + 2.4vw, 3.5rem);
+
+  --tracking-eyebrow: 0.16em;
+
+  /* ── Space (4px grid) ───────────────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --section-pad: 5rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --content-max: 1200px;
+
+  /* ── Shape ──────────────────────────────────────────────────────────────── */
+  --radius-sm:   2px;    /* editorial edges: tags, inputs */
+  --radius-md:   6px;    /* cards, images */
+  --radius-pill: 999px;  /* chips */
+
+  /* ── Elevation ──────────────────────────────────────────────────────────── */
+  --shadow-1: 0 1px 2px rgba(61, 40, 23, 0.06), 0 1px 3px rgba(61, 40, 23, 0.08);
+  --shadow-2: 0 6px 20px rgba(61, 40, 23, 0.10);
+  --shadow-3: 0 18px 48px rgba(26, 13, 6, 0.22);
+
+  /* ── Motion ─────────────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+
+  /* ── Layers ─────────────────────────────────────────────────────────────── */
+  --z-header:   100;
+  --z-sheet:    500;
+  --z-backdrop: 9998;
+  --z-drawer:   9999;
+}

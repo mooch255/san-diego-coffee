@@ -63,7 +63,9 @@
     <script type="application/ld+json" id="ld-breadcrumb"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,800;1,400&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,800;1,400&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/base.css">
     <style>
         :root {
             --espresso: #3D2817;
@@ -92,250 +94,7 @@
             line-height: 1.6;
         }
 
-        /* ── Header ─────────────────────────────────────────────────────── */
-        header {
-            background: #2A1508;
-            color: var(--white);
-            border-bottom: 1px solid rgba(196,167,125,0.15);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0.85rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header-brand-eyebrow {
-            font-size: 0.58rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(196,167,125,0.6);
-            margin-bottom: 0.5rem;
-        }
-
-        .header-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.4rem, 2.4vw, 2rem);
-            font-weight: 400;
-            letter-spacing: -0.01em;
-            line-height: 1;
-            color: #EDE0CC;
-            text-decoration: none;
-            display: block;
-        }
-
-        .header-logo em {
-            font-style: italic;
-            color: #C9A97E;
-            font-weight: 400;
-        }
-
-        .header-logo strong {
-            font-family: 'Playfair Display', serif;
-            font-style: normal;
-            font-weight: 800;
-            color: #EDE0CC;
-            letter-spacing: -0.01em;
-        }
-
-        .header-subtitle {
-            font-size: 0.6rem;
-            color: rgba(196,167,125,0.55);
-            margin-top: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-        }
-
-        /* ── Hamburger Nav ───────────────────────────────────────────── */
-        .nav-toggle {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(196,167,125,0.08);
-            border: 1px solid rgba(196,167,125,0.4);
-            color: rgba(196,167,125,0.9);
-            padding: 0.7rem 1.3rem;
-            cursor: pointer;
-            font-family: 'Libre Franklin', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            border-radius: 0;
-            transition: border-color 0.2s, color 0.2s, background 0.2s;
-            white-space: nowrap;
-        }
-
-        .nav-toggle-icon { font-size: 1.35rem; line-height: 1; }
-
-        .nav-toggle:hover, .nav-toggle.open {
-            border-color: var(--latte);
-            color: var(--latte);
-            background: rgba(196,167,125,0.13);
-        }
-
-        /* ── Nav Backdrop ────────────────────────────────────────────── */
-        .nav-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(20, 10, 4, 0.55);
-            z-index: 9998;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.32s ease, visibility 0s linear 0.32s;
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-        }
-
-        .nav-backdrop.open {
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.32s ease, visibility 0s linear 0s;
-        }
-
-        /* ── Nav Drawer ──────────────────────────────────────────────── */
-        .nav-dropdown {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: 82%;
-            max-width: 300px;
-            background: linear-gradient(160deg, #241308 0%, #1A0D06 100%);
-            border-left: 1px solid rgba(196,167,125,0.18);
-            z-index: 9999;
-            transform: translateX(100%);
-            visibility: hidden;
-            transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-                        visibility 0s linear 0.32s;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            box-shadow: -8px 0 40px rgba(0,0,0,0.5);
-        }
-
-        .nav-dropdown.open {
-            transform: translateX(0);
-            visibility: visible;
-            transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-                        visibility 0s linear 0s;
-        }
-
-        .nav-drawer-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.1rem 1.5rem 1rem;
-            border-bottom: 1px solid rgba(196,167,125,0.12);
-            border-top: 3px solid var(--accent-red);
-            flex-shrink: 0;
-        }
-
-        .nav-drawer-label {
-            font-size: 0.58rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(196,167,125,0.75);
-        }
-
-        .nav-drawer-close {
-            background: none;
-            border: 1px solid rgba(196,167,125,0.28);
-            color: rgba(196,167,125,0.75);
-            cursor: pointer;
-            font-size: 1rem;
-            line-height: 1;
-            padding: 0.35rem 0.65rem;
-            transition: border-color 0.18s, color 0.18s, background 0.18s;
-            font-family: inherit;
-        }
-
-        .nav-drawer-close:hover {
-            border-color: var(--latte);
-            color: var(--latte);
-            background: rgba(196,167,125,0.08);
-        }
-
-        .nav-dropdown a {
-            display: block;
-            padding: 1.05rem 1.5rem;
-            color: rgba(196,167,125,0.72);
-            text-decoration: none;
-            font-family: 'Libre Franklin', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            border-bottom: 1px solid rgba(196,167,125,0.08);
-            transition: background 0.15s, color 0.15s, padding-left 0.15s;
-        }
-
-        .nav-dropdown > a:last-child { border-bottom: none; }
-
-        .nav-dropdown a:hover {
-            background: rgba(196,167,125,0.07);
-            color: var(--latte);
-            padding-left: 1.85rem;
-        }
-
-        .nav-dropdown a.active {
-            color: var(--latte);
-            background: rgba(184, 92, 56, 0.16);
-        }
-
-        .nav-dropdown > a:last-of-type { border-bottom: none; }
-
-        /* ── Nav Social Footer ───────────────────────────────────────── */
-        .nav-social {
-            margin-top: auto;
-            padding: 1.2rem 1.5rem 1.5rem;
-            border-top: 1px solid rgba(196,167,125,0.2);
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            flex-shrink: 0;
-            background: rgba(0,0,0,0.15);
-        }
-        .nav-social-label {
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(196,167,125,0.75);
-        }
-        .nav-social-icons { display: flex; gap: 0.65rem; }
-        .nav-social .nav-social-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 2.6rem;
-            height: 2.6rem;
-            padding: 0;
-            border: 1px solid rgba(196,167,125,0.2);
-            transition: transform 0.18s, border-color 0.18s, background 0.18s;
-            text-decoration: none;
-        }
-        .nav-social .nav-social-icon.reddit { color: #FF4500; }
-        .nav-social .nav-social-icon.instagram { color: #E1306C; }
-        .nav-social .nav-social-icon:hover {
-            transform: scale(1.08);
-            border-color: rgba(196,167,125,0.45);
-            background: rgba(196,167,125,0.08);
-            padding-left: 0;
-        }
-
-        /* ── Loading / Error states ─────────────────────────────────────── */
+/* ── Loading / Error states ─────────────────────────────────────── */
         .state-container {
             max-width: 700px;
             margin: 6rem auto;
@@ -361,288 +120,6 @@
             font-weight: 600;
             font-size: 0.9rem;
             border-radius: 3px;
-        }
-
-        /* ── Hero ───────────────────────────────────────────────────────── */
-        .hero {
-            background: linear-gradient(135deg, var(--espresso) 0%, var(--warm-brown) 100%);
-            padding: 1.5rem 2rem 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(
-                -45deg,
-                transparent,
-                transparent 40px,
-                rgba(255,255,255,0.015) 40px,
-                rgba(255,255,255,0.015) 41px
-            );
-        }
-
-        .hero-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: var(--latte);
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            margin-bottom: 0.75rem;
-            transition: color 0.2s;
-        }
-
-        .back-link:hover { color: white; }
-
-        .type-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.3rem 0.85rem;
-            border-radius: 2px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 0.85rem;
-        }
-
-        .type-badge.roaster {
-            background: rgba(15, 157, 88, 0.2);
-            color: #6FCF97;
-            border: 1px solid rgba(15, 157, 88, 0.3);
-        }
-
-        .type-badge.cafe {
-            background: rgba(2, 136, 209, 0.2);
-            color: #7EC8E3;
-            border: 1px solid rgba(2, 136, 209, 0.3);
-        }
-
-        .hero h1 {
-            font-family: 'Crimson Pro', serif;
-            font-size: clamp(1.6rem, 4vw, 2.4rem);
-            font-weight: 600;
-            color: var(--white);
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            margin-bottom: 0.6rem;
-        }
-
-        .hero-meta {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            padding-bottom: 1.25rem;
-        }
-
-        .rating-display {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .stars {
-            display: flex;
-            gap: 2px;
-        }
-
-        .star {
-            width: 16px;
-            height: 16px;
-            fill: #FFA000;
-        }
-
-        .star.half { fill: url(#halfGrad); }
-        .star.empty { fill: rgba(255,255,255,0.2); }
-
-        .rating-num {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: white;
-        }
-
-        .rating-count {
-            font-size: 0.85rem;
-            color: var(--latte);
-        }
-
-        .rating-link {
-            font-size: 0.78rem;
-            color: var(--latte);
-            text-decoration: underline;
-            transition: color 0.2s;
-        }
-
-        .rating-link:hover { color: white; }
-
-        .hero-address {
-            color: var(--latte);
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        /* ── Photo Gallery ──────────────────────────────────────────────── */
-        .gallery-section {
-            background: var(--espresso);
-            border-bottom: 3px solid var(--accent-red);
-        }
-
-        /* 2-photo: side by side at fixed height */
-        .gallery-track {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3px;
-            height: 300px;
-        }
-
-        /* 3-photo: hero left (wider) + two stacked right */
-        .gallery-track-3 {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            gap: 3px;
-            height: 300px;
-        }
-
-        .gallery-photo {
-            overflow: hidden;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .gallery-photo--hero {
-            grid-row: 1 / 3; /* spans both rows */
-        }
-
-        .gallery-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 25%;
-            transition: transform 0.4s ease;
-            display: block;
-        }
-
-        .gallery-photo:hover img { transform: scale(1.04); }
-
-        /* "Tap to expand" hint on hover */
-        .gallery-photo::after {
-            content: '⛶';
-            position: absolute;
-            bottom: 0.5rem;
-            right: 0.5rem;
-            background: rgba(0,0,0,0.45);
-            color: #fff;
-            font-size: 0.85rem;
-            padding: 0.2rem 0.45rem;
-            border-radius: 3px;
-            opacity: 0;
-            transition: opacity 0.2s;
-            backdrop-filter: blur(3px);
-            pointer-events: none;
-        }
-
-        .gallery-photo:hover::after { opacity: 1; }
-
-        .gallery-placeholder {
-            background: linear-gradient(135deg, var(--warm-brown) 0%, var(--espresso) 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            height: 140px;
-            color: var(--latte);
-        }
-
-        .gallery-placeholder-initials {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: rgba(196, 167, 125, 0.9);
-            letter-spacing: 0.08em;
-            line-height: 1;
-        }
-        .gallery-placeholder .placeholder-icon {
-            font-size: 4rem;
-            opacity: 0.4;
-        }
-
-        .gallery-placeholder p {
-            font-size: 0.85rem;
-            opacity: 0.5;
-            font-style: italic;
-        }
-
-        .gallery-hero {
-            position: relative;
-            width: 100%;
-            height: 320px;
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .gallery-hero img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 25%;
-            transition: transform 0.4s ease;
-            display: block;
-        }
-
-        .gallery-hero:hover img { transform: scale(1.04); }
-
-        .gallery-hero::after {
-            content: '⛶';
-            position: absolute;
-            bottom: 0.5rem;
-            right: 0.5rem;
-            background: rgba(0,0,0,0.45);
-            color: #fff;
-            font-size: 0.85rem;
-            padding: 0.2rem 0.45rem;
-            border-radius: 3px;
-            opacity: 0;
-            transition: opacity 0.2s;
-            backdrop-filter: blur(3px);
-            pointer-events: none;
-        }
-
-        .gallery-hero:hover::after { opacity: 1; }
-
-        .gallery-maps-link {
-            position: absolute;
-            bottom: 0.75rem;
-            right: 0.75rem;
-            background: rgba(0,0,0,0.55);
-            color: #fff;
-            font-size: 0.78rem;
-            padding: 0.35rem 0.7rem;
-            border-radius: 4px;
-            text-decoration: none;
-            backdrop-filter: blur(4px);
-            transition: background 0.2s;
-        }
-
-        .gallery-maps-link:hover {
-            background: rgba(0,0,0,0.8);
         }
 
         /* Lightbox */
@@ -1150,9 +627,9 @@
         }
 
         @media (max-width: 768px) {
-            .header-brand-eyebrow { display: none; }
-            .header-logo { font-size: 1.2rem; }
-            .header-subtitle { font-size: 0.6rem; color: rgba(196,167,125,0.85); margin-top: 0.35rem; }
+            
+            
+            
             .detail-row:has(.sibling-links) {
                 flex-direction: column;
                 gap: 0.5rem;
@@ -1257,25 +734,7 @@
 
         .action-btn.secondary:hover { background: var(--cream); }
 
-        /* ── Footer ─────────────────────────────────────────────────────── */
-        footer {
-            background: var(--espresso);
-            color: var(--latte);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 2rem;
-            font-size: 0.85rem;
-            border-top: 3px solid var(--accent-red);
-        }
-
-        footer a { color: var(--latte); }
-        footer a:hover { color: white; }
-        .footer-row { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; }
-
-        /* Right column — sits in natural layout position, does not follow scroll */
+/* Right column — sits in natural layout position, does not follow scroll */
         .right-col {
             position: static;
         }
@@ -1298,7 +757,7 @@
             .content-wrap { padding: 1.5rem 1.25rem; }
             .action-strip { padding: 0 1.25rem 2rem; flex-direction: column; }
             .action-btn { justify-content: center; }
-            .header-content { padding: 0.65rem 1rem; }
+            
         }
 
         /* Animate in */
@@ -1562,10 +1021,7 @@
            Added site-wide 2026-07-15. Keep LAST in this stylesheet: media
            queries add no specificity, so these rely on source order to win.
            ──────────────────────────────────────────────────────────────── */
-        :focus-visible {
-            outline: 2px solid var(--accent-red, #B85C38);
-            outline-offset: 2px;
-        }
+        
 
         /* Motion is opt-out. Every resting state on this page is already
            correct, so collapsing durations is safe. */
@@ -1579,6 +1035,7 @@
         }
 
     </style>
+    <link rel="stylesheet" href="/css/location.css">
 </head>
 <body>
 
@@ -1593,26 +1050,28 @@
     </svg>
 
     <!-- Nav -->
-    <header>
+    <header class="site-header">
         <div class="header-content">
-            <div>
-                <div class="header-brand-eyebrow">Roasters · Cafes · Community</div>
-                <a href="/index.html" class="header-logo"><em>San Diego</em> <strong>Specialty Coffee</strong></a>
-                <p class="header-subtitle">Location Details</p>
+            <div class="header-brand-block">
+                <div>
+                    <div class="header-brand-eyebrow">Roasters · Cafes · Community</div>
+                    <a href="/index.html" class="header-logo"><em>San Diego</em> <strong>Specialty Coffee</strong></a>
+                    <p class="header-subtitle">Location Details</p>
+                </div>
             </div>
-            <button class="nav-toggle" id="navToggle" aria-label="Navigation menu" aria-expanded="false">
-                <span class="nav-toggle-icon">≡</span>
+            <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDropdown">
+                <span class="nav-toggle-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
                 <span class="nav-toggle-label">Menu</span>
             </button>
         </div>
     </header>
     <nav class="nav-dropdown" id="navDropdown" aria-label="Site navigation">
         <div class="nav-drawer-header">
-            <span class="nav-drawer-label">Menu</span>
-            <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close navigation">✕</button>
+            <span class="nav-drawer-brand"><img src="/images/brand/bag-96.webp" alt="" width="28" height="34"><span><em>San Diego</em><br><strong>Specialty Coffee</strong></span></span>
+            <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <a href="/index.html">Home</a>
-        <a href="/map.html" class="active">Explore Map</a>
+        <a href="/map.html" class="active" aria-current="page">Explore Map</a>
         <a href="/submit.html">Add a Spot</a>
         <a href="/roaster-highlights.html">Roaster Stories</a>
         <a href="/blog.html">Blog</a>
@@ -1645,33 +1104,53 @@
     </div>
 
     <!-- Footer -->
-    <style>
-    .footer-subscribe { flex-direction: column; gap: 0.5rem; margin-bottom: 0.85rem; }
-    .nl-form { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; width: 100%; max-width: 420px; margin: 0 auto; }
-    .nl-label { font-size: 0.9rem; color: rgba(196,167,125,0.9); }
-    .nl-input-wrap { display: flex; gap: 0.5rem; width: 100%; }
-    .nl-input-wrap input[type=email] { flex: 1; min-width: 0; padding: 0.55rem 0.7rem; border: 1px solid rgba(196,167,125,0.4); border-radius: 4px; background: rgba(255,255,255,0.06); color: #EDE0CC; font-size: 0.95rem; }
-    .nl-input-wrap input[type=email]::placeholder { color: rgba(196,167,125,0.5); }
-    .nl-input-wrap button { padding: 0.55rem 1rem; background: var(--accent-red, #B85C38); color: #fff; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .nl-input-wrap button:disabled { opacity: 0.6; cursor: default; }
-    .nl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .nl-msg { font-size: 0.85rem; min-height: 1em; }
-    .nl-msg.ok { color: #9BD0A0; }
-    .nl-msg.err { color: #E4A08A; }
-    .nl-fineprint { font-size: 0.72rem; opacity: 0.6; }
-    .nl-fineprint a { color: inherit; }
-    </style>
-    <footer>
-        <div class="footer-row footer-subscribe">
-          <form class="nl-form" novalidate>
-            <label for="nlEmail" class="nl-label">Get occasional SD coffee news &amp; events:</label>
-            <div class="nl-input-wrap">
-              <input type="email" id="nlEmail" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
-              <input type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-hp">
-              <button type="submit">Subscribe</button>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="/images/brand/bag-160.webp" alt="" width="69" height="84" loading="lazy">
+                <div>
+                    <p class="footer-wordmark"><em>San Diego</em> <strong>Specialty Coffee</strong></p>
+                    <p class="footer-tagline">An independent, community-built guide to San Diego's specialty cafes and roasters, from <a href="https://reddit.com/r/SanDiegoCoffeeBeans" target="_blank" rel="noopener">r/SanDiegoCoffeeBeans</a>.</p>
+                </div>
             </div>
-            <span class="nl-msg" role="status" aria-live="polite"></span>
-          </form>
+            <nav aria-label="Footer">
+                <p class="footer-heading">Explore</p>
+                <ul class="footer-links">
+                    <li><a href="/map.html">Map</a></li>
+                    <li><a href="/guides.html">Guides</a></li>
+                    <li><a href="/roaster-highlights.html">Roaster Stories</a></li>
+                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="/news.html">News &amp; Events</a></li>
+                    <li><a href="/submit.html">Add a Spot</a></li>
+                    <li><a href="/about.html">About</a></li>
+                </ul>
+            </nav>
+            <div>
+                <p class="footer-heading">Newsletter</p>
+                <form class="nl-form" novalidate>
+                    <label for="nlEmail" class="nl-label">Occasional San Diego coffee news, openings and events.</label>
+                    <div class="nl-input-wrap">
+                        <input type="email" id="nlEmail" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+                        <input type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-hp">
+                        <button type="submit">Subscribe</button>
+                    </div>
+                    <span class="nl-msg" role="status" aria-live="polite"></span>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-meta">
+                <span>© 2026 sandiegocoffee.co</span>
+                <span class="footer-sep">·</span>
+                <span><span id="footerCount">214</span> locations and counting</span>
+                <span class="footer-sep">·</span>
+                <a href="/privacy.html">Privacy</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://reddit.com/r/SanDiegoCoffeeBeans" target="_blank" rel="noopener" aria-label="r/SanDiegoCoffeeBeans on Reddit"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></a>
+                <a href="https://www.instagram.com/sdcoffeebeans/" target="_blank" rel="noopener" aria-label="@sdcoffeebeans on Instagram"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+            </div>
         </div>
         <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -1692,7 +1171,7 @@
                 body: JSON.stringify({ submissionType: 'newsletter', email: email, website_hp: form.querySelector('input[name=website_hp]').value, source: window.location.pathname })
               });
               if (!res.ok) throw new Error('bad response');
-              msg.textContent = "Thanks — you're on the list! ☕"; msg.className = 'nl-msg ok';
+              msg.textContent = "Thanks, you're on the list!"; msg.className = 'nl-msg ok';
               form.reset();
             } catch (err) {
               msg.textContent = 'Something went wrong. Try again.'; msg.className = 'nl-msg err';
@@ -1702,18 +1181,9 @@
           });
         });
         </script>
-        <div class="footer-row">
-            <a href="https://reddit.com/r/SanDiegoCoffeeBeans" target="_blank">r/SanDiegoCoffeeBeans</a>
-            <span class="footer-sep">·</span>
-            <a href="https://www.instagram.com/sdcoffeebeans/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.3rem;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>@sdcoffeebeans</a>
-        </div>
-        <div class="footer-row">
-            <span id="footerCount">150+</span>&nbsp;locations and counting
-            <span class="footer-sep">·</span>
-            <a href="/privacy.html">Privacy Policy</a>
-        </div>
     </footer>
 
+    <script src="/js/icons.js"></script>
     <script src="/locations.js"></script>
     <script src="/highlights.js"></script>
     <script src="/guides.js"></script>
@@ -2038,7 +1508,7 @@
             if (!h) return '';
             return `
                 <div class="highlight-callout">
-                    <div class="highlight-callout-label">🎙️ Roaster Deep Dive</div>
+                    <div class="highlight-callout-label">${SD_ICON('mic')}Roaster Deep Dive</div>
                     <div class="highlight-callout-text">${h.excerpt}</div>
                     <a href="/highlight.html?id=${h.id}&from=location&locationId=${locationId}" class="highlight-callout-link">Read the Interview →</a>
                 </div>
@@ -2055,7 +1525,7 @@
             if (!posts.length) return '';
             return posts.map(p => `
                 <div class="highlight-callout">
-                    <div class="highlight-callout-label">📝 From the Blog</div>
+                    <div class="highlight-callout-label">${SD_ICON('article')}From the Blog</div>
                     <div class="highlight-callout-text">${p.excerpt}</div>
                     <a href="/blog/${p.id.replace(/^blog_/, '')}" class="highlight-callout-link">Read the Post →</a>
                 </div>
@@ -2087,7 +1557,7 @@
             if (urls.length === 1) {
                 return `
                     <div class="review-callout">
-                        <div class="review-callout-label">☕ Bean Review</div>
+                        <div class="review-callout-label">${SD_ICON('cup')}Bean Review</div>
                         <div class="review-callout-text">A detailed roast review of this roaster's beans, posted to r/SanDiegoCoffeeBeans.</div>
                         <a href="${urls[0]}" target="_blank" rel="noopener" class="review-callout-link">Read the Review on Reddit →</a>
                     </div>
@@ -2099,7 +1569,7 @@
             }).join('');
             return `
                 <div class="review-callout">
-                    <div class="review-callout-label">☕ Bean Reviews · ${urls.length}</div>
+                    <div class="review-callout-label">${SD_ICON('cup')}Bean Reviews · ${urls.length}</div>
                     <div class="review-callout-text">Detailed roast reviews of this roaster's beans, posted to r/SanDiegoCoffeeBeans.</div>
                     <div class="review-callout-pills">${pillsHtml}</div>
                 </div>
@@ -2128,7 +1598,7 @@
             `).join('');
             return `
                 <div class="${cls} ig-review-wrap" ${id}>
-                    <div class="ig-review-label">📸 @sdcoffeeguide Review${multi ? 's' : ''}</div>
+                    <div class="ig-review-label">${SD_ICON('instagram')} @sdcoffeeguide Review${multi ? 's' : ''}</div>
                     ${embedsHtml}
                 </div>
             `;
@@ -2146,8 +1616,7 @@
             const today = new Date().getDay(); // 0=Sun
 
             document.getElementById('pageContent').innerHTML = `
-                ${renderHero(loc, isRoaster, rating, info, contact, today, hours)}
-                ${renderGallery(loc.localImage, loc.localImage2, loc.localImage3, placeId, info.name)}
+                ${renderHero(loc, isRoaster, rating, info, contact, today, hours, custom)}
                 <div class="content-wrap${custom.instagramReviewUrl ? ' has-ig-review' : ''}">
                     <div class="left-col fade-up">
                         ${renderHighlightCallout(loc.id)}
@@ -2161,9 +1630,6 @@
                         ${renderContact(contact, info, custom)}
                         ${custom.instagramReviewUrl ? renderHours(hours, today) : ''}
                         ${custom.instagramReviewUrl ? '<div id="community-like-section"></div><div id="community-reviews-section"></div>' : ''}
-                        <div style="margin-top:1rem;">
-                            <a href="${backHref}" class="action-btn secondary">${backLabel}</a>
-                        </div>
                     </div>
                     <div class="right-col fade-up">
                         ${renderInstagramReview(custom, 'desktop')}
@@ -2174,7 +1640,11 @@
                 ${renderNearby(loc)}
                 ${renderRelatedLinks(loc)}
                 ${renderMapEmbed(placeId)}
+                ${renderActionBar(loc, custom)}
             `;
+            document.body.classList.toggle('has-actionbar', !!document.querySelector('.loc-actionbar'));
+
+            initAboutClamp();
 
             // Load Instagram embed script lazily — only when a review or about embed exists
             if (custom && (custom.instagramReviewUrl || custom.embedInstagramUrl)) {
@@ -2203,27 +1673,141 @@
             }
         }
 
-        function renderHero(loc, isRoaster, rating, info, contact, today, hours) {
-            const typeLabel = info.onlineOnly ? '🌐 Online Only Roaster' : isRoaster ? '📍 Roaster' : '☕ Specialty Cafe';
-            const typeClass = isRoaster ? 'roaster' : 'cafe';
-            const starsHtml = renderStars(rating.rating || 0);
-            const reviewUrl = contact.googleMapsUrl || '#';
-            const city = info.onlineOnly
-                ? 'San Diego, CA'
-                : (info.address.fullAddress || '').split(',').slice(1, 3).join(',').trim();
+        function renderHero(loc, isRoaster, rating, info, contact, today, hours, custom) {
+            custom = custom || {};
+            const kind = info.onlineOnly ? 'roaster' : (isRoaster ? 'roaster' : 'cafe');
+            const typeText = info.onlineOnly ? 'Online Roaster' : isRoaster ? 'Roaster' : 'Specialty Cafe';
+            const art = kind === 'roaster' ? 'grinder' : 'cup';
+            const hood = !info.onlineOnly && custom.neighborhood && custom.neighborhood !== 'Unknown' ? custom.neighborhood : '';
+            const addr = info.onlineOnly
+                ? 'Online only · Based in San Diego'
+                : (info.address.fullAddress || '').replace(/,\s*USA$/, '');
+            const status = info.onlineOnly ? null : openStatus(hours);
+            const imgs = [loc.localImage, loc.localImage2, loc.localImage3].filter(Boolean);
+            const actions = buildActions(loc, custom);
+
+            let media;
+            if (imgs.length) {
+                const thumbs = imgs.slice(1).map((src, i) => `
+                        <button type="button" class="loc-photo" onclick="openLightbox('${src}')" aria-label="View photo ${i + 2} of ${imgs.length}">
+                            <img data-lb src="${src}" alt="${info.name} photo ${i + 2}" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        </button>`).join('');
+                media = `
+                    <div class="loc-hero-media${imgs.length > 1 ? ' has-thumbs' : ''}">
+                        <button type="button" class="loc-photo main" onclick="openLightbox('${imgs[0]}')" aria-label="View photos of ${info.name}">
+                            <img data-lb src="${imgs[0]}" alt="${info.name}" loading="eager" fetchpriority="high" onerror="this.closest('.loc-hero').classList.remove('has-media'); this.closest('.loc-hero-media').remove();">
+                        </button>
+                        ${imgs.length > 1 ? `<span class="photo-count">${SD_ICON('images')} ${imgs.length} photos</span><div class="loc-thumbs">${thumbs}</div>` : ''}
+                    </div>`;
+            } else {
+                media = `<div class="loc-hero-media is-illustration"><img src="/images/brand/${art}-160.webp" alt="" width="${art === 'cup' ? 149 : 65}" height="160"></div>`;
+            }
+
+            const actionBtns = actions.map(a => `
+                <a href="${a.href}" class="btn ${a.primary ? 'btn-primary' : 'btn-ghost-dark'}"${a.ext ? ' target="_blank" rel="noopener"' : ''}>${SD_ICON(a.icon)}${a.label}</a>`).join('');
 
             return `
-                <div class="hero">
-                    <div class="hero-inner">
-                        <a href="${backHref}" class="back-link">${backLabel}</a>
-                        <div class="type-badge ${typeClass}">${typeLabel}</div>
-                        <h1>${info.name}</h1>
-                        <div class="hero-meta">
-                                ${city ? `<div class="hero-address">📍 ${city}</div>` : ''}
+                <section class="loc-hero${imgs.length ? ' has-media' : ''}">
+                    <div class="loc-hero-grid">
+                        ${media}
+                        <div class="loc-hero-text">
+                            <a href="${backHref}" class="back-link">${SD_ICON('arrow-left')}${backLabel.replace(/^←\s*/, '')}</a>
+                            <div class="loc-kicker">
+                                <span class="type-pill ${kind}">${typeText}</span>
+                                ${hood ? `<span class="loc-kicker-hood">${hood}</span>` : ''}
+                            </div>
+                            <h1>${info.name}</h1>
+                            ${addr ? `<p class="loc-hero-addr">${SD_ICON(info.onlineOnly ? 'globe' : 'pin')}<span>${addr}</span></p>` : ''}
+                            ${status ? `<p class="open-pill${status.open ? ' is-open' : ''}"><span class="dot"></span>${status.text}</p>` : ''}
+                            ${actionBtns ? `<div class="loc-hero-actions">${actionBtns}</div>` : ''}
                         </div>
                     </div>
-                </div>
+                </section>
             `;
+        }
+
+        function normUrl(u) { return /^https?:\/\//i.test(u) ? u : 'https://' + u; }
+
+        // Primary actions, shared by the hero (desktop) and the sticky bar (mobile).
+        function buildActions(loc, custom) {
+            const info = loc.basicInfo;
+            const c = info.contact || {};
+            const placeId = loc.googleData && loc.googleData.placeId;
+            const out = [];
+            if (!info.onlineOnly) {
+                const full = info.address && info.address.fullAddress;
+                const dest = placeId
+                    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(info.name + (full ? ', ' + full : ''))}&destination_place_id=${placeId}`
+                    : (c.googleMapsUrl || (full ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(full)}` : ''));
+                if (dest) out.push({ href: dest, label: 'Directions', icon: 'directions', primary: true, ext: true });
+            }
+            if (info.onlineOnly && custom.shopUrl) out.push({ href: normUrl(custom.shopUrl), label: 'Shop Beans', icon: 'bag', primary: true, ext: true });
+            const site = c.website || custom.onlineWebsite;
+            if (site) out.push({ href: normUrl(site), label: 'Website', icon: 'globe', primary: !out.some(a => a.primary), ext: true });
+            if (custom.onlineInstagram) out.push({ href: custom.onlineInstagram, label: 'Instagram', icon: 'instagram', ext: true });
+            if (c.phone && !info.onlineOnly) out.push({ href: 'tel:' + c.phone.replace(/[^\d+]/g, ''), label: 'Call', icon: 'phone' });
+            return out.slice(0, 4);
+        }
+
+        function renderActionBar(loc, custom) {
+            const actions = buildActions(loc, custom || {});
+            if (!actions.length) return '';
+            return `<nav class="loc-actionbar" aria-label="Quick actions">${actions.map(a =>
+                `<a href="${a.href}"${a.primary ? ' class="primary"' : ''}${a.ext ? ' target="_blank" rel="noopener"' : ''}>${SD_ICON(a.icon)}<span>${a.label}</span></a>`
+            ).join('')}</nav>`;
+        }
+
+        // ── Open-now status from Google weekdayDescriptions (San Diego time) ──
+        function _toMin(t) {
+            const m = t.match(/(\d{1,2})(?::(\d\d))?\s*(AM|PM)/i);
+            if (!m) return null;
+            let h = (+m[1]) % 12;
+            if (/pm/i.test(m[3])) h += 12;
+            return h * 60 + (+m[2] || 0);
+        }
+        function _fmtMin(min) {
+            min = ((min % 1440) + 1440) % 1440;
+            let h = Math.floor(min / 60);
+            const m = min % 60;
+            const ap = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            return h + (m ? ':' + String(m).padStart(2, '0') : '') + ' ' + ap;
+        }
+        function _ranges(desc) {
+            const str = (desc || '').replace(/^[^:]+:\s*/, '').replace(/[\u202f\u2009\u00a0]/g, ' ').trim();
+            if (!str || /closed/i.test(str)) return [];
+            if (/24 hours/i.test(str)) return [[0, 1440]];
+            return str.split(/,\s*/).map(r => {
+                const [a, b] = r.split(/\s*[–—-]\s*/);
+                if (!a || !b) return null;
+                const bAp = (b.match(/AM|PM/i) || [''])[0];
+                const start = _toMin(/AM|PM/i.test(a) ? a : a + ' ' + bAp);
+                const end = _toMin(b);
+                if (start == null || end == null) return null;
+                return [start, end <= start ? end + 1440 : end];
+            }).filter(Boolean);
+        }
+        function openStatus(hours) {
+            const wd = hours && hours.weekdayDescriptions;
+            if (!wd || wd.length !== 7) return null;
+            const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+            const dow = now.getDay();
+            const mins = now.getHours() * 60 + now.getMinutes();
+            const forDay = d => _ranges(wd[(d + 6) % 7]); // weekdayDescriptions[0] = Monday
+            for (const [, e] of forDay((dow + 6) % 7)) {
+                if (e > 1440 && mins < e - 1440) return { open: true, text: `Open now · until ${_fmtMin(e)}` };
+            }
+            const today = forDay(dow);
+            for (const [st, e] of today) {
+                if (mins >= st && mins < e) return { open: true, text: (st === 0 && e === 1440) ? 'Open 24 hours' : `Open now · until ${_fmtMin(e)}` };
+            }
+            const later = today.find(([st]) => st > mins);
+            if (later) return { open: false, text: `Closed · opens ${_fmtMin(later[0])}` };
+            for (let k = 1; k <= 7; k++) {
+                const r = forDay((dow + k) % 7);
+                if (r.length) return { open: false, text: `Closed · opens ${k === 1 ? 'tomorrow' : DAYS[(dow + k) % 7]} ${_fmtMin(r[0][0])}` };
+            }
+            return null;
         }
 
         function renderStars(rating) {
@@ -2252,71 +1836,29 @@
                 return words.map(w => w[0]).join('').toUpperCase().slice(0, 4);
         }
 
-        function renderGallery(localImage, localImage2, localImage3, placeId, name) {
-            const mapsUrl = placeId ? `https://www.google.com/maps/place/?q=place_id:${placeId}` : '';
+        // Photos now render inside the hero (renderHero). Kept as a no-op so any
+        // stale caller can't throw.
+        function renderGallery() { return ''; }
 
-            if (!localImage) {
-                return `
-                    <div class="gallery-section">
-                        <div class="gallery-placeholder">
-                            <div class="gallery-placeholder-initials">${getLocationInitials(name)}</div>
-                            <p>No photos yet</p>
-                        </div>
-                    </div>
-                `;
-            }
-
-            const imgs = [localImage, localImage2, localImage3].filter(Boolean);
-
-            if (imgs.length === 1) {
-                return `
-                    <div class="gallery-section" style="position:relative;">
-                        <div class="gallery-hero" onclick="openLightbox('${localImage}')">
-                            <img src="${localImage}" alt="${name}" loading="eager"
-                                 onerror="this.parentElement.style.display='none'">
-                        </div>
-                    </div>
-                `;
-            }
-
-            const labels = [name, `${name} — interior`, `${name} — detail`];
-
-            if (imgs.length === 2) {
-                return `
-                    <div class="gallery-section">
-                        <div class="gallery-track">
-                            <div class="gallery-photo" onclick="openLightbox('${imgs[0]}')">
-                                <img src="${imgs[0]}" alt="${labels[0]}" loading="eager"
-                                     onerror="this.parentElement.style.display='none'">
-                            </div>
-                            <div class="gallery-photo" onclick="openLightbox('${imgs[1]}')">
-                                <img src="${imgs[1]}" alt="${labels[1]}" loading="lazy"
-                                     onerror="this.parentElement.style.display='none'">
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            // 3 photos: hero left (wider, spans full height) + two stacked right
-            return `
-                <div class="gallery-section">
-                    <div class="gallery-track-3">
-                        <div class="gallery-photo gallery-photo--hero" onclick="openLightbox('${imgs[0]}')">
-                            <img src="${imgs[0]}" alt="${labels[0]}" loading="eager"
-                                 onerror="this.parentElement.style.display='none'">
-                        </div>
-                        <div class="gallery-photo" onclick="openLightbox('${imgs[1]}')">
-                            <img src="${imgs[1]}" alt="${labels[1]}" loading="lazy"
-                                 onerror="this.parentElement.style.display='none'">
-                        </div>
-                        <div class="gallery-photo" onclick="openLightbox('${imgs[2]}')">
-                            <img src="${imgs[2]}" alt="${labels[2]}" loading="lazy"
-                                 onerror="this.parentElement.style.display='none'">
-                        </div>
-                    </div>
-                </div>
-            `;
+        // Mobile: About is clamped to 5 lines by CSS. Show "Read more" only when
+        // the text actually overflows; desktop never clamps so the button stays hidden.
+        function initAboutClamp() {
+            const text = document.getElementById('aboutText');
+            const btn = document.getElementById('aboutToggle');
+            if (!text || !btn) return;
+            const measure = () => {
+                if (text.classList.contains('is-expanded')) return;
+                btn.hidden = !(text.scrollHeight > text.clientHeight + 2);
+            };
+            btn.addEventListener('click', () => {
+                const open = text.classList.toggle('is-expanded');
+                btn.textContent = open ? 'Show less' : 'Read more';
+                btn.setAttribute('aria-expanded', String(open));
+                if (!open) text.scrollIntoView({ block: 'nearest' });
+            });
+            measure();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+            window.addEventListener('resize', measure);
         }
 
         function renderDescription(custom, legacyData) {
@@ -2325,20 +1867,16 @@
             return `
                 <div class="section fade-up">
                     <div class="section-label">About</div>
-                    <div class="description-text">${desc}</div>
+                    <p class="description-text" id="aboutText">${desc}</p>
+                    <button type="button" class="about-toggle" id="aboutToggle" aria-controls="aboutText" aria-expanded="false" hidden>Read more</button>
                 </div>
             `;
         }
 
         function renderHours(hours, today) {
-            if (!hours.weekdayDescriptions || !hours.weekdayDescriptions.length) {
-                return `
-                    <div class="section">
-                        <div class="section-label">Hours</div>
-                        <div style="color:#bbb; font-style:italic; font-size:0.88rem;">Hours not available</div>
-                    </div>
-                `;
-            }
+            // No hours on file: leave the section out rather than show an empty state.
+            if (!hours.weekdayDescriptions || !hours.weekdayDescriptions.length) return '';
+            const st = openStatus(hours);
 
             // weekdayDescriptions starts Monday (index 0 = Monday)
             // JS getDay() 0=Sun, 1=Mon ... 6=Sat
@@ -2365,6 +1903,7 @@
             return `
                 <div class="section">
                     <div class="section-label">Hours</div>
+                    ${st ? `<div class="hours-status${st.open ? ' is-open' : ''}"><span class="dot"></span>${st.text}</div>` : ''}
                     <div class="hours-grid">${rowsHtml}</div>
                 </div>
             `;
@@ -2411,7 +1950,7 @@
             }
 
             const isRoaster = loc.basicInfo && loc.basicInfo.type === 'roaster';
-            const label = isRoaster ? '▶ In Their Own Words' : '▶ See It In Action';
+            const label = (isRoaster ? 'In Their Own Words' : 'See It In Action');
 
             return `
                 <div class="media-feature-section">
@@ -2431,7 +1970,7 @@
             return `
                 <div class="shop-link-section">
                     <div class="shop-link-text">
-                        <div class="shop-link-eyebrow">☕ Community Deal</div>
+                        <div class="shop-link-eyebrow">${SD_ICON('tag')} Community Deal</div>
                         <div class="shop-link-offer">${offerLabel}</div>
                         ${codeBadge}
                     </div>
@@ -2448,11 +1987,11 @@
             if (info.onlineOnly) {
                 if (custom.onlineWebsite) {
                     const display = custom.onlineWebsite.replace(/https?:\/\//, '').replace(/[/?#].*$/, '');
-                    html += contactItem('🌐', 'Website', `<a href="${custom.onlineWebsite}" target="_blank">${display}</a>`);
+                    html += contactItem('globe', 'Website', `<a href="${custom.onlineWebsite}" target="_blank">${display}</a>`);
                 }
                 if (custom.onlineInstagram) {
                     const display = custom.onlineInstagram.replace(/https?:\/\/(www\.)?instagram\.com\//, '@').replace(/\/$/, '');
-                    html += contactItem('📸', 'Instagram', `<a href="${custom.onlineInstagram}" target="_blank">${display}</a>`);
+                    html += contactItem('instagram', 'Instagram', `<a href="${custom.onlineInstagram}" target="_blank">${display}</a>`);
                 }
                 if (!html) return '';
                 return `
@@ -2464,26 +2003,26 @@
             }
 
             if (info.address.fullAddress) {
-                html += contactItem('📍', 'Address', info.address.fullAddress);
+                html += contactItem('pin', 'Address', info.address.fullAddress);
             }
             if (contact.phone) {
-                html += contactItem('📞', 'Phone', `<a href="tel:${contact.phone}">${contact.phone}</a>`);
+                html += contactItem('phone', 'Phone', `<a href="tel:${contact.phone}">${contact.phone}</a>`);
             }
             if (contact.website) {
                 const display = contact.website.replace(/https?:\/\//, '').replace(/[/?#].*$/, '');
-                html += contactItem('🌐', 'Website', `<a href="${contact.website}" target="_blank">${display}</a>`);
+                html += contactItem('globe', 'Website', `<a href="${contact.website}" target="_blank">${display}</a>`);
             }
             if (custom.secondaryUrl) {
                 const label = custom.secondaryUrlLabel || custom.secondaryUrl.replace(/https?:\/\//, '').replace(/[/?#].*$/, '');
                 const display = custom.secondaryUrl.replace(/https?:\/\//, '').replace(/[/?#].*$/, '');
-                html += contactItem('🌐', label, `<a href="${custom.secondaryUrl}" target="_blank">${display}</a>`);
+                html += contactItem('globe', label, `<a href="${custom.secondaryUrl}" target="_blank">${display}</a>`);
             }
             if (contact.googleMapsUrl) {
-                html += contactItem('🗺️', 'Google Maps', `<a href="${contact.googleMapsUrl}" target="_blank">Open in Google Maps →</a>`);
+                html += contactItem('map', 'Google Maps', `<a href="${contact.googleMapsUrl}" target="_blank">Open in Google Maps →</a>`);
             }
             if (custom.onlineInstagram) {
                 const display = custom.onlineInstagram.replace(/https?:\/\/(www\.)?instagram\.com\//, '@').replace(/\/$/, '');
-                html += contactItem('📸', 'Instagram', `<a href="${custom.onlineInstagram}" target="_blank">${display}</a>`);
+                html += contactItem('instagram', 'Instagram', `<a href="${custom.onlineInstagram}" target="_blank">${display}</a>`);
             }
 
             if (!html) return '';
@@ -2498,7 +2037,7 @@
         function contactItem(icon, label, value) {
             return `
                 <div class="contact-item">
-                    <span class="contact-icon">${icon}</span>
+                    <span class="contact-icon">${SD_ICON(icon)}</span>
                     <div>
                         <div class="contact-label">${label}</div>
                         <div class="contact-value">${value}</div>
@@ -2508,65 +2047,66 @@
         }
 
         function renderDetailsCard(isRoaster, custom, loc) {
-            const u = (val) => val
-                ? `<span class="detail-val">${val}</span>`
-                : `<span class="detail-val unknown">Unknown <span style="font-size:0.72rem;opacity:0.7;">(Edit Below)</span></span>`;
+            const known = v => v != null && v !== '' && !/^unknown$/i.test(String(v).trim());
+            const isOnlineOnly = loc.basicInfo?.onlineOnly || false;
+            const splitParen = v => {
+                const m = String(v).match(/^(.*?)\s*\((.*)\)\s*$/);
+                return m ? `${m[1]}<small>${m[2]}</small>` : v;
+            };
 
-            const bool = (val) => val === true
-                ? `<span class="detail-val bool-yes">✓ Yes</span>`
-                : val === false
-                    ? `<span class="detail-val bool-no">No</span>`
-                    : `<span class="detail-val unknown">Unknown</span>`;
+            // [label, value, counts-as-missing-if-unknown]
+            const spec = isRoaster ? [
+                ['Neighborhood', isOnlineOnly ? 'Online only' : custom.neighborhood],
+                ['Roast style', custom.roastStyle],
+                ['Roast scale', custom.roastScale],
+                ['Visit', isOnlineOnly ? 'No storefront' : custom.visitorExperience && splitParen(custom.visitorExperience)],
+                ['Established', custom.yearEstablished],
+                ['Locations', custom.multipleLocations === 'Yes' ? 'Multiple' : custom.multipleLocations === 'No' ? 'Just one' : ''],
+            ] : [
+                ['Neighborhood', isOnlineOnly ? 'Online only' : custom.neighborhood],
+                ['Specialty barista', custom.specialtyBarista],
+                ['Established', custom.yearEstablished],
+                ['Locations', custom.multipleLocations === 'Yes' ? 'Multiple' : custom.multipleLocations === 'No' ? 'Just one' : ''],
+            ];
+            const facts = spec.filter(([, v]) => known(v));
+            const missing = spec.length - facts.length;
 
             const AMENITY_LABELS = {
-                'Espresso Options (Choice between different beans)': 'Espresso Options',
+                'Espresso Options (Choice between different beans)': 'Espresso options',
+                'Online-only (no physical storefront)': 'Online only',
+                'Good for Working (Wifi)': 'Good for working',
+                'Offers Food / Pastries': 'Food & pastries',
             };
-            const tags = (arr) => arr && arr.length
-                ? `<div class="tag-list">${arr.map(t => `<span class="tag">${AMENITY_LABELS[t] || t}</span>`).join('')}</div>`
-                : `<span class="detail-val unknown">Unknown</span>`;
+            const chips = (arr, withIcons) => arr.filter(known).map(t => {
+                const label = AMENITY_LABELS[t] || t;
+                return `<span class="chip">${withIcons ? SD_ICON(SD_AMENITY_ICON(t)) : ''}${label}</span>`;
+            }).join('');
+            const group = (label, arr, icons) => arr && arr.filter(known).length
+                ? `<div class="facts-group"><div class="facts-group-label">${label}</div><div class="chip-list">${chips(arr, icons)}</div></div>`
+                : '';
 
-            let rows = '';
+            const art = isRoaster || isOnlineOnly ? 'grinder' : 'cup';
+            const editHref = `/edit.html?id=${loc.id}&return=/locations/${locationSlug(loc)}`;
+            const editText = missing
+                ? `Know this spot? Help fill in ${missing} missing detail${missing === 1 ? '' : 's'}`
+                : 'Spot something out of date? Suggest an edit';
 
-            const isOnlineOnly = loc.basicInfo?.onlineOnly || false;
-            const onlineOnlyVal = `<span class="detail-val">Online-Only</span>`;
-            if (isRoaster) {
-                rows = `
-                    ${detailRow('Neighborhood', isOnlineOnly ? onlineOnlyVal : u(custom.neighborhood))}
-                    ${detailRow('Roast Style', u(custom.roastStyle))}
-                    ${detailRow('Roast Scale', u(custom.roastScale))}
-                    ${detailRow('Visitor Experience', isOnlineOnly ? onlineOnlyVal : u(custom.visitorExperience))}
-                    ${detailRow('Multiple Locations', u(custom.multipleLocations))}
-                    ${siblingLinks(loc)}
-                    ${detailRow('Year Established', u(custom.yearEstablished))}
-                    ${custom.amenities && custom.amenities.length ? detailRow('Amenities', tags(custom.amenities)) : ''}
-                    ${custom.notes ? detailRow('Notes', u(custom.notes)) : ''}
-                `;
-            } else {
-                rows = `
-                    ${detailRow('Neighborhood', isOnlineOnly ? onlineOnlyVal : u(custom.neighborhood))}
-                    ${detailRow('Specialty Barista Service', u(custom.specialtyBarista))}
-                    ${detailRow('Multiple Locations', u(custom.multipleLocations))}
-                    ${siblingLinks(loc)}
-                    ${detailRow('Year Established', u(custom.yearEstablished))}
-                    ${custom.roastersServed && custom.roastersServed.length ? detailRow('Roasters Served', tags(custom.roastersServed)) : ''}
-                    ${custom.brewingOptions && custom.brewingOptions.length ? detailRow('Brewing Options', tags(custom.brewingOptions)) : ''}
-                    ${custom.amenities && custom.amenities.length ? detailRow('Amenities', tags(custom.amenities)) : ''}
-                    ${custom.notes ? detailRow('Notes', u(custom.notes)) : ''}
-                `;
-            }
-
-            const cardTitle = isRoaster ? 'Roaster Details' : 'Cafe Details';
             return `
-                <div class="details-card">
-                    <div class="details-card-header">
-                        <h2>${cardTitle}</h2>
-                        <p>Community-sourced coffee details</p>
+                <div class="facts-card">
+                    <div class="facts-head">
+                        <img src="/images/brand/${art}-96.webp" alt="" width="${art === 'cup' ? 37 : 16}" height="40">
+                        <div>
+                            <h2>${isRoaster ? 'Roaster' : 'Cafe'} details</h2>
+                        </div>
                     </div>
-                    <div class="detail-rows">${rows}</div>
+                    ${facts.length ? `<dl class="facts-grid">${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+                    ${siblingLinks(loc)}
+                    ${isRoaster ? '' : group('Roasters served', custom.roastersServed, false)}
+                    ${isRoaster ? '' : group('Brewing', custom.brewingOptions, true)}
+                    ${group('Amenities', custom.amenities, true)}
+                    ${custom.notes ? `<div class="facts-notes">${custom.notes}</div>` : ''}
+                    <a href="${editHref}" class="facts-edit">${SD_ICON('edit')}<span>${editText}</span><span class="arrow">${SD_ICON('arrow-right')}</span></a>
                 </div>
-                <a href="/edit.html?id=${loc.id}&return=/locations/${slugify(loc.basicInfo.name)}" class="suggest-edit-btn">
-                    ✏️ Suggest an Edit
-                </a>
             `;
         }
 
@@ -2589,9 +2129,9 @@
                 const hood = s.coffeeDetails?.neighborhood
                           || s.basicInfo.address?.fullAddress?.split(',')[0]
                           || s.id;
-                return `<a href="/location.html?id=${s.id}&from=location&locationId=${loc.id}" class="sibling-link">${hood}&nbsp;↗</a>`;
+                return `<a href="/location.html?id=${s.id}&from=location&locationId=${loc.id}" class="chip">${SD_ICON('pin')}${hood}</a>`;
             }).join('');
-            return detailRow('Other Locations', `<div class="tag-list sibling-links">${links}</div>`);
+            return `<div class="facts-group"><div class="facts-group-label">Other locations</div><div class="chip-list">${links}</div></div>`;
         }
 
         function renderNearby(loc) {
@@ -2697,7 +2237,7 @@
             return `
                 <div class="map-section">
                     <div class="map-section-inner">
-                        <h2>📍 Find It</h2>
+                        <h2>${SD_ICON('map')}Find it</h2>
                         <iframe
                             class="map-embed"
                             src="https://www.google.com/maps/embed/v1/place?key=${API_KEY}&q=place_id:${placeId}"
@@ -2725,7 +2265,7 @@
             // Collect all gallery images in DOM order — use getAttribute('src') to get
             // the original relative path, since n.src returns an absolute URL which
             // won't match the relative paths passed to openLightbox()
-            const nodes = document.querySelectorAll('.gallery-hero img, .gallery-photo img');
+            const nodes = document.querySelectorAll('img[data-lb]');
             _lbImgs = Array.from(nodes).map(n => n.getAttribute('src')).filter(Boolean);
             _lbIdx  = _lbImgs.indexOf(url);
             if (_lbIdx === -1) { _lbImgs = [url]; _lbIdx = 0; }
@@ -2806,7 +2346,7 @@
                 <div class="like-section">
                     <button class="like-btn${isLiked ? ' liked' : ''}" id="like-btn-${locId}"
                             onclick="toggleLike('${locId}', this)">
-                        ${isLiked ? '♥ Liked' : '♡ Like this spot'}
+                        ${SD_ICON('heart')}${isLiked ? 'Liked' : 'Like this spot'}
                     </button>
                     <span class="like-count-text" id="like-count-${locId}">${countText}</span>
                 </div>
@@ -2820,7 +2360,7 @@
                         <div class="review-text">"${escapeHtml(r.reviewText)}"</div>
                         <div class="review-meta">Community Member · ${formatReviewDate(r.timestamp)}</div>
                     </div>`).join('')
-                : `<div style="color:#bbb; font-style:italic; font-size:0.88rem; padding:0.4rem 0;">No community reviews yet. Be the first!</div>`;
+                : `<div class="review-empty">${SD_ICON('message')}<span>No community reviews yet. Been here? Tell everyone what to order.</span></div>`;
 
             return `
                 <div class="section" id="reviews">
@@ -2866,7 +2406,7 @@
 
                 localStorage.setItem('liked_' + locId, String(data.liked));
                 btn.className = 'like-btn' + (data.liked ? ' liked' : '');
-                btn.textContent = data.liked ? '♥ Liked' : '♡ Like this spot';
+                btn.innerHTML = SD_ICON('heart') + (data.liked ? 'Liked' : 'Like this spot');
 
                 const countEl = document.getElementById('like-count-' + locId);
                 if (countEl) {

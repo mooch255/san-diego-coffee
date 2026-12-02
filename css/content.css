@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Editorial pages — Phase 4 redesign, 2026-12.
+   Listing pages: guides.html, roaster-highlights.html, news.html, blog.html
+   Article pages: highlight.html, blog-post.html
+   Loaded AFTER each page's inline <style>, so these rules win.
+   ========================================================================== */
+
+body { background: var(--white); }
+
+/* ── Page header (listing pages): editorial, not a box ───────────────────── */
+.intro-section { padding: var(--space-7) 0 0; background: none; }
+.intro-card {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 0 var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.intro-eyebrow {
+  font-size: var(--fs-eyebrow);
+  font-weight: 800;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--accent-red-ink);
+  margin-bottom: var(--space-3);
+}
+.intro-card h1,
+.intro-card h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--espresso);
+  margin-bottom: var(--space-3);
+  text-wrap: balance;
+}
+.intro-card p {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 60ch;
+  white-space: normal;
+}
+@media (max-width: 600px) {
+  .intro-section { padding-top: var(--space-6); }
+  .intro-card { padding: 0 0 var(--space-5); margin-bottom: var(--space-5); }
+  .intro-card h1, .intro-card h2 { font-size: 2rem; }
+  .intro-card p { font-size: 1rem; }
+}
+
+/* ── Cards: one shared look for guides / stories / news / blog ───────────── */
+.guide-card,
+.highlight-card,
+.blog-card,
+.news-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base);
+}
+.guide-card:hover,
+.highlight-card:hover,
+.blog-card:hover,
+.news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--latte);
+}
+.guide-card-image img,
+.highlight-card-image img,
+.blog-card-image img,
+.news-card-image {
+  transition: transform 0.6s var(--ease-out);
+}
+.guide-card:hover .guide-card-image img,
+.highlight-card:hover .highlight-card-image img,
+.blog-card:hover .blog-card-image img,
+.news-card:hover .news-card-image { transform: scale(1.04); }
+.news-card-image { aspect-ratio: 16 / 9; height: auto; }
+
+.guide-card-body,
+.highlight-card-body,
+.blog-card-body,
+.news-card-body { padding: var(--space-5) var(--space-5) var(--space-5); }
+
+.guide-card-neighborhood,
+.blog-card-category,
+.news-card-badge {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--accent-red-ink);
+}
+.news-card-badge { border-radius: var(--radius-pill); padding: 0.2rem 0.6rem; }
+.news-card-badge.type-news { color: var(--warm-brown); }
+
+.guide-card-title,
+.highlight-card-roaster,
+.blog-card-title,
+.news-card-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--espresso);
+  text-wrap: balance;
+}
+
+.highlight-card-date,
+.blog-card-date,
+.news-card-date {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.guide-card-excerpt,
+.highlight-card-excerpt,
+.blog-card-excerpt,
+.news-card-excerpt {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+.news-card-venue, .news-card-source { color: var(--text-muted); }
+
+.guide-card-cta,
+.highlight-card-cta,
+.blog-card-cta,
+.news-card-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: var(--space-4);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-red-ink);
+}
+.news-card-footer { border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); }
+
+.guide-card-badge {
+  border-radius: var(--radius-pill);
+  background: rgba(20, 10, 4, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.guides-grid, .highlights-grid, .blog-grid, .news-grid { gap: var(--space-5); }
+
+@media (max-width: 600px) {
+  .guide-card-excerpt,
+  .highlight-card-excerpt,
+  .blog-card-excerpt,
+  .news-card-excerpt { -webkit-line-clamp: 3; line-clamp: 3; }
+  .guide-card-body,
+  .highlight-card-body,
+  .blog-card-body,
+  .news-card-body { padding: var(--space-4) var(--space-4) var(--space-5); }
+}
+
+/* ── Article pages (highlight.html, blog-post.html) ──────────────────────── */
+.article-wrap { max-width: 760px; padding-top: var(--space-6); }
+
+.hero-image { border-radius: var(--radius-md); box-shadow: var(--shadow-2); margin-bottom: var(--space-6); }
+
+.post-header {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-bottom: var(--space-6);
+}
+.post-eyebrow {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--accent-red-ink);
+}
+.post-header h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  margin-bottom: var(--space-3);
+  text-wrap: balance;
+}
+.post-header h1 a { color: inherit; }
+.post-meta { color: var(--text-muted); font-size: var(--fs-sm); }
+
+.post-body { color: #3F2E22; }
+.text-block { font-size: 1.0625rem; line-height: 1.8; color: #3F2E22; }
+.text-block a { color: var(--accent-red-ink); text-underline-offset: 0.18em; }
+
+.text-lead { border-bottom: 1px solid var(--border-subtle); }
+.text-lead .text-block {
+  font-family: var(--font-read);
+  font-size: 1.22rem;
+  line-height: 1.7;
+  color: var(--espresso);
+}
+
+/* "In their words" notes: a quiet tinted panel, no side stripe */
+.text-note {
+  background: var(--warm-white);
+  border: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+}
+.text-note .text-block { font-family: var(--font-read); font-size: 1.02rem; color: #3F2E22; }
+.text-label {
+  font-size: var(--fs-eyebrow);
+  font-weight: 800;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--accent-red-ink);
+}
+
+/* Q&A */
+.qa-block {
+  border: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  margin: var(--space-6) 0;
+}
+.qa-question {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--espresso);
+  background: var(--warm-white);
+  padding: var(--space-5) var(--space-6);
+}
+.qa-answer { padding: var(--space-5) var(--space-6); font-size: 1.02rem; line-height: 1.8; color: #3F2E22; }
+.qa-answer p { margin-bottom: var(--space-4); }
+
+/* Headings inside blog posts */
+.heading-block, .post-body h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--espresso);
+  letter-spacing: -0.01em;
+}
+
+/* Images */
+.image-block img { border-radius: var(--radius-md); }
+.image-block figcaption { font-style: normal; color: var(--text-muted); font-size: var(--fs-xs); text-align: left; margin-top: var(--space-2); }
+
+.reddit-cta { border-top-color: var(--border-subtle); }
+
+@media (max-width: 600px) {
+  .article-wrap { padding-top: var(--space-4); }
+  .hero-image { margin-left: calc(-1 * 1.25rem); margin-right: calc(-1 * 1.25rem); border-radius: 0; box-shadow: none; }
+  .post-header h1 { font-size: 2rem; }
+  .text-lead .text-block { font-size: 1.12rem; }
+  .text-note { padding: var(--space-4) var(--space-5); }
+  .qa-question { font-size: 1.05rem; padding: var(--space-4); }
+  .qa-answer { padding: var(--space-4); font-size: 1rem; }
+}
+
+/* fixes */
+.intro-eyebrow { text-transform: uppercase; }
+.news-card.has-location .news-card-footer { display: flex; justify-content: space-between; align-items: baseline; }
+.news-card-location { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--warm-brown); }
+.news-card-main { white-space: nowrap; }

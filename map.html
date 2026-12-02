@@ -49,6 +49,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,500&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,500&display=swap"></noscript>
     
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/base.css">
     <style>
         :root {
             --espresso: #3D2817;
@@ -97,10 +99,7 @@
         /* Focus ring — one rule for every interactive element on the page.
            Never replace this with `outline: none` + a border-colour change;
            border colour alone is invisible to many low-vision users. */
-        :focus-visible {
-            outline: 2px solid var(--accent-red);
-            outline-offset: 2px;
-        }
+        
 
         /* Motion is opt-out. Every transition/animation above has a resting
            state that is already correct, so collapsing durations is safe. */
@@ -112,7 +111,7 @@
                 scroll-behavior: auto !important;
             }
             .location-card:hover { transform: none; }
-            .nav-social .nav-social-icon:hover { transform: none; }
+            
             .spinner {
                 animation: none;
                 border-top-color: var(--coffee-brown);
@@ -207,158 +206,14 @@
             background: rgba(196,167,125,0.13);
         }
 
-        /* ── Nav Backdrop ────────────────────────────────────────────── */
-        .nav-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(20, 10, 4, 0.55);
-            z-index: var(--z-backdrop);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.32s ease, visibility 0s linear 0.32s;
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-        }
-
-        .nav-backdrop.open {
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.32s ease, visibility 0s linear 0s;
-        }
-
-        /* ── Nav Drawer ──────────────────────────────────────────────── */
-        .nav-dropdown {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: 82%;
-            max-width: 300px;
-            background: linear-gradient(160deg, #241308 0%, #1A0D06 100%);
-            border-left: 1px solid rgba(196,167,125,0.18);
-            z-index: var(--z-drawer);
-            transform: translateX(100%);
-            visibility: hidden;
-            transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-                        visibility 0s linear 0.32s;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            box-shadow: -8px 0 40px rgba(0,0,0,0.5);
-        }
-
-        .nav-dropdown.open {
-            transform: translateX(0);
-            visibility: visible;
-            transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-                        visibility 0s linear 0s;
-        }
-
-        .nav-drawer-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.1rem 1.5rem 1rem;
-            border-bottom: 1px solid rgba(196,167,125,0.12);
-            border-top: 3px solid var(--accent-red);
-            flex-shrink: 0;
-        }
-
-        .nav-drawer-label {
-            font-size: 0.58rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(196,167,125,0.75);
-        }
-
-        .nav-drawer-close {
-            background: none;
-            border: 1px solid rgba(196,167,125,0.28);
-            color: rgba(196,167,125,0.75);
-            cursor: pointer;
-            font-size: 1rem;
-            line-height: 1;
-            padding: 0.35rem 0.65rem;
-            min-width: 44px;
-            min-height: 44px;
-            transition: border-color 0.18s, color 0.18s, background 0.18s;
-            font-family: inherit;
-        }
-
-        .nav-drawer-close:hover {
-            border-color: var(--latte);
-            color: var(--latte);
-            background: rgba(196,167,125,0.08);
-        }
-
-        .nav-dropdown a {
-            display: block;
-            padding: 1.05rem 1.5rem;
-            color: rgba(196,167,125,0.72);
-            text-decoration: none;
-            font-family: 'Libre Franklin', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            border-bottom: 1px solid rgba(196,167,125,0.08);
-            transition: background 0.15s, color 0.15s, padding-left 0.15s;
-        }
-
-        .nav-dropdown > a:last-child { border-bottom: none; }
-
-        .nav-dropdown a:hover {
-            background: rgba(196,167,125,0.07);
-            color: var(--latte);
-            padding-left: 1.85rem;
-        }
-
-        .nav-dropdown a.active {
-            color: var(--latte);
-            background: rgba(184, 92, 56, 0.16);
-        }
-
-        .nav-dropdown > a:last-of-type { border-bottom: none; }
-
-        /* ── Nav Social Footer ───────────────────────────────────────── */
-        .nav-social {
-            margin-top: auto;
-            padding: 1.2rem 1.5rem 1.5rem;
-            border-top: 1px solid rgba(196,167,125,0.2);
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            flex-shrink: 0;
-            background: rgba(0,0,0,0.15);
-        }
-        .nav-social-label {
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(196,167,125,0.75);
-        }
-        .nav-social-icons { display: flex; gap: 0.65rem; }
-        .nav-social .nav-social-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 2.6rem;
-            height: 2.6rem;
-            padding: 0;
-            border: 1px solid rgba(196,167,125,0.2);
-            transition: transform 0.18s, border-color 0.18s, background 0.18s;
-            text-decoration: none;
-        }
-        .nav-social .nav-social-icon.reddit { color: #FF4500; }
-        .nav-social .nav-social-icon.instagram { color: #E1306C; }
-        .nav-social .nav-social-icon:hover {
-            transform: scale(1.08);
-            border-color: rgba(196,167,125,0.45);
-            background: rgba(196,167,125,0.08);
-            padding-left: 0;
-        }
+/* ── Nav Social Footer ───────────────────────────────────────── */
+        
+        
+        
+        
+        
+        
+        
 
         .search-container {
             flex: 1;
@@ -1807,6 +1662,7 @@
         }
 
     </style>
+    <link rel="stylesheet" href="/css/map.css">
 </head>
 <body>
     <!-- The map is the visual heading; screen readers still need a real h1. -->
@@ -1814,24 +1670,24 @@
     <!-- Slim Header -->
     <header>
         <a href="index.html" class="header-brand"><em>San Diego</em> <strong>Specialty Coffee</strong></a>
-        <button class="nav-toggle" id="navToggle" aria-label="Navigation menu" aria-expanded="false">
-            <span class="nav-toggle-icon">≡</span>
-            <span class="nav-toggle-label">Menu</span>
-        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDropdown">
+                <span class="nav-toggle-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
     </header>
     <nav class="nav-dropdown" id="navDropdown" aria-label="Site navigation">
         <div class="nav-drawer-header">
-            <span class="nav-drawer-label">Menu</span>
-            <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close navigation">✕</button>
+            <span class="nav-drawer-brand"><img src="/images/brand/bag-96.webp" alt="" width="28" height="34"><span><em>San Diego</em><br><strong>Specialty Coffee</strong></span></span>
+            <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <a href="index.html">Home</a>
-        <a href="map.html" class="active" aria-current="page">Explore Map</a>
-        <a href="submit.html">Add a Spot</a>
-        <a href="roaster-highlights.html">Roaster Stories</a>
-        <a href="blog.html">Blog</a>
-        <a href="news.html">News &amp; Events</a>
-        <a href="guides.html">Guides</a>
-        <a href="about.html">About</a>
+        <a href="/index.html">Home</a>
+        <a href="/map.html" class="active" aria-current="page">Explore Map</a>
+        <a href="/submit.html">Add a Spot</a>
+        <a href="/roaster-highlights.html">Roaster Stories</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/news.html">News &amp; Events</a>
+        <a href="/guides.html">Guides</a>
+        <a href="/about.html">About</a>
         <div class="nav-social">
             <span class="nav-social-label">Follow Us</span>
             <div class="nav-social-icons">
@@ -1848,7 +1704,7 @@
         <div class="list-panel" id="listPanel">
             <!-- Bottom sheet handle (mobile drag target) -->
             <div class="sheet-handle-bar" id="sheetHandleBar">
-                <span class="sheet-peek-hint" id="sheetPeekHint">↑ &nbsp;Swipe Up To Browse</span>
+                <span class="sheet-peek-hint" id="sheetPeekHint">Swipe up for the list</span>
             </div>
             <!-- Search + Controls -->
             <div class="list-panel-controls">
@@ -1867,9 +1723,9 @@
                     <div id="autocompleteDropdown" class="autocomplete-dropdown" role="listbox" aria-label="Search suggestions"></div>
                 </div>
                 <div class="button-row">
-                    <button id="toggleFilters" class="toggle-filters-btn" aria-expanded="false" aria-controls="filtersPanel">⚙️ Filters<span class="filter-dot"></span></button>
-                    <button id="clearBtn" style="background: var(--white); color: var(--coffee-brown); border-color: var(--coffee-brown);">✕ Clear</button>
-                    <button id="openNowBtn" class="toggle-filters-btn" aria-pressed="false">🕐 Open Now</button>
+                    <button id="toggleFilters" class="toggle-filters-btn" aria-expanded="false" aria-controls="filtersPanel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Filters<span class="filter-dot"></span></button>
+                    <button id="clearBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6l12 12"/></svg>Clear</button>
+                    <button id="openNowBtn" class="toggle-filters-btn" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Open Now</button>
                 </div>
                 <!-- Hidden anchor for geolocation — triggered by sort toggle and float button -->
                 <button id="showMyLocation" style="display:none;" aria-hidden="true"></button>
@@ -1885,9 +1741,9 @@
                         <input type="checkbox" id="filterCafes" checked style="display:none">
                         <input type="checkbox" id="filterOnlineOnly" checked style="display:none">
                         <div class="type-toggle-pills">
-                            <button class="type-pill type-pill--roaster active" data-filter="filterRoasters" aria-pressed="true">📍 Roasters<span class="filter-count" id="count-roasters"></span></button>
-                            <button class="type-pill type-pill--cafe active" data-filter="filterCafes" aria-pressed="true">☕ Cafes<span class="filter-count" id="count-cafes"></span></button>
-                            <button class="type-pill type-pill--online active" data-filter="filterOnlineOnly" aria-pressed="true">🌐 Online Only<span class="filter-count" id="count-online"></span></button>
+                            <button class="type-pill type-pill--roaster active" data-filter="filterRoasters" aria-pressed="true"><span class="pill-dot"></span>Roasters<span class="filter-count" id="count-roasters"></span></button>
+                            <button class="type-pill type-pill--cafe active" data-filter="filterCafes" aria-pressed="true"><span class="pill-dot"></span>Cafes<span class="filter-count" id="count-cafes"></span></button>
+                            <button class="type-pill type-pill--online active" data-filter="filterOnlineOnly" aria-pressed="true"><span class="pill-dot"></span>Online Only<span class="filter-count" id="count-online"></span></button>
                         </div>
                     </div>
                     <div class="filters-right">
@@ -1920,18 +1776,18 @@
                 <div class="filters-amenity-row">
                     <h3>Amenities</h3>
                     <div class="amenity-toggles">
-                        <button class="amenity-toggle" data-amenity="wifi" aria-pressed="false">💻 WiFi</button>
-                        <button class="amenity-toggle" data-amenity="dog" aria-pressed="false">🐾 Dog Friendly</button>
-                        <button class="amenity-toggle" data-amenity="pourover" aria-pressed="false">🫖 Pour Over</button>
-                        <button class="amenity-toggle" data-amenity="espresso" aria-pressed="false">☕ Espresso Options</button>
-                        <button class="amenity-toggle" data-amenity="food" aria-pressed="false">🥐 Food / Pastries</button>
+                        <button class="amenity-toggle" data-amenity="wifi" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>WiFi</button>
+                        <button class="amenity-toggle" data-amenity="dog" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>Dog Friendly</button>
+                        <button class="amenity-toggle" data-amenity="pourover" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>Pour Over</button>
+                        <button class="amenity-toggle" data-amenity="espresso" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>Espresso Options</button>
+                        <button class="amenity-toggle" data-amenity="food" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01"/></svg>Food / Pastries</button>
                     </div>
                 </div>
                 <div class="filters-amenity-row" style="flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-bottom: 1.1rem;">
                     <h3>Featured</h3>
                     <div class="amenity-toggles featured-toggles">
-                        <button class="amenity-toggle" data-amenity="highlight" aria-pressed="false">⭐ Roaster Highlight</button>
-                        <button class="amenity-toggle" data-amenity="sdguide" aria-pressed="false">📸 SDCoffeeGuide Review</button>
+                        <button class="amenity-toggle" data-amenity="highlight" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>Roaster Highlight</button>
+                        <button class="amenity-toggle" data-amenity="sdguide" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>SDCoffeeGuide Review</button>
                     </div>
                 </div>
                 <div class="filters-see-results-row">
@@ -1949,7 +1805,7 @@
                 <span id="zoomNudge" style="display:none; font-size:0.68rem; color:var(--latte); font-style:italic; font-weight:400; text-transform:none; letter-spacing:0;">zoom out for more</span></span>
                 <div class="sort-toggle" style="margin-top:0; flex-shrink:0;">
                     <button class="sort-btn active" id="sortAZ" onclick="setSort('az')">A–Z</button>
-                    <button class="sort-btn" id="sortNearest" onclick="setSort('nearest')">📍 Nearest</button>
+                    <button class="sort-btn" id="sortNearest" onclick="setSort('nearest')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Nearest</button>
                 </div>
                 <div id="locationHint" style="font-size:0.7rem; color:var(--text-secondary); margin-top:0.25rem; display:none; position:absolute; right:1rem; top:100%; background:var(--cream); padding:0.2rem 0.5rem; border:1px solid #e0dbd3; border-radius:3px; white-space:nowrap; z-index:var(--z-sticky);">Tap Nearest to enable location</div>
             </div>
@@ -1966,15 +1822,15 @@
             <!-- Map Legend -->
             <div class="map-legend" id="mapLegend">
                 <div class="map-legend-item">
-                    <img src="https://maps.google.com/mapfiles/ms/icons/green-dot.png" width="16" height="16" alt="roaster">
+                    <svg class="legend-pin" width="14" height="19" viewBox="0 0 26 36" aria-hidden="true"><path d="M13 35s11-12.1 11-21.5C24 6.6 19.1 1.5 13 1.5S2 6.6 2 13.5C2 22.9 13 35 13 35z" fill="#8A5A2E" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13.5" r="4.6" fill="#fff"/></svg>
                     <span>Roaster</span>
                 </div>
                 <div class="map-legend-item">
-                    <img src="https://maps.google.com/mapfiles/ms/icons/blue-dot.png" width="16" height="16" alt="cafe">
+                    <svg class="legend-pin" width="14" height="19" viewBox="0 0 26 36" aria-hidden="true"><path d="M13 35s11-12.1 11-21.5C24 6.6 19.1 1.5 13 1.5S2 6.6 2 13.5C2 22.9 13 35 13 35z" fill="#2F5AA8" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13.5" r="4.6" fill="#fff"/></svg>
                     <span>Specialty Cafe</span>
                 </div>
                 <div class="map-legend-item">
-                    <img src="https://maps.google.com/mapfiles/ms/icons/orange-dot.png" width="16" height="16" alt="sdcoffeeguide review">
+                    <svg class="legend-pin" width="14" height="19" viewBox="0 0 26 36" aria-hidden="true"><path d="M13 35s11-12.1 11-21.5C24 6.6 19.1 1.5 13 1.5S2 6.6 2 13.5C2 22.9 13 35 13 35z" fill="#E8720C" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13.5" r="4.6" fill="#fff"/></svg>
                     <span>SDCoffeeGuide Review</span>
                 </div>
             </div>
@@ -1983,9 +1839,9 @@
     </div><!-- end .map-layout -->
 
     <!-- Floating Near Me — mobile only -->
-    <button class="map-float-nearme" id="mapFloatNearMe" aria-label="Near Me">📍</button>
+    <button class="map-float-nearme" id="mapFloatNearMe" aria-label="Near Me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     <!-- Floating Clear Filters — mobile only, shown when filters are active -->
-    <button class="map-float-clearfilters hidden" id="mapFloatClearFilters" aria-label="Clear all filters">✕ Clear Filters</button>
+    <button class="map-float-clearfilters hidden" id="mapFloatClearFilters" aria-label="Clear all filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6l12 12"/></svg>Clear Filters</button>
     <!-- Loading Indicator -->
     <div id="loading">
         <div class="spinner"></div>
@@ -1995,6 +1851,7 @@
     <!-- Footer -->
 
     <!-- Locations data -->
+    <script src="/js/icons.js"></script>
     <script src="locations.js"></script>
     <script src="highlights.js"></script>
 
@@ -2341,27 +2198,25 @@ function loadLocations() {
     // Custom renderer for color-coded clusters
     const renderer = {
         render: ({ count, position, markers }) => {
-            // Count types in this cluster
+            // Cluster colour follows the majority type: grinder brown (roasters)
+            // or cup blue (cafes), matching the pins and the brand kit.
             let roasterCount = 0;
-            markers.forEach(m => {
-                if (m.locationType === 'roaster') roasterCount++;
-            });
-            
-            // Determine color based on majority
-            const color = roasterCount > markers.length / 2 ? '#0F9D58' : '#0288D1';
-            
+            markers.forEach(m => { if (m.locationType === 'roaster') roasterCount++; });
+            const color = roasterCount > markers.length / 2 ? PIN_COLORS.roaster : PIN_COLORS.cafe;
+            const r = count >= 40 ? 21 : count >= 10 ? 18 : 15;
+            const size = (r + 8) * 2;
+            const c = size / 2;
             return new google.maps.Marker({
                 position,
                 icon: {
-                    url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60">
-                            <circle cx="30" cy="30" r="28" fill="${color}" opacity="0.3"/>
-                            <circle cx="30" cy="30" r="20" fill="${color}" opacity="0.6"/>
-                            <circle cx="30" cy="30" r="15" fill="white" stroke="${color}" stroke-width="2"/>
-                            <text x="30" y="36" text-anchor="middle" fill="${color}" font-size="14" font-weight="bold" font-family="Arial">${count}</text>
-                        </svg>
-                    `)}`,
-                    scaledSize: new google.maps.Size(60, 60),
+                    url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+                        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">` +
+                        `<circle cx="${c}" cy="${c}" r="${r + 7}" fill="${color}" opacity="0.16"/>` +
+                        `<circle cx="${c}" cy="${c}" r="${r}" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>` +
+                        `<text x="${c}" y="${c + 5}" text-anchor="middle" fill="#ffffff" font-size="${count >= 100 ? 12 : 14}" font-weight="700" font-family="Libre Franklin, Helvetica, Arial, sans-serif">${count}</text>` +
+                        `</svg>`),
+                    scaledSize: new google.maps.Size(size, size),
+                    anchor: new google.maps.Point(c, c),
                 },
                 zIndex: Number(google.maps.Marker.MAX_ZINDEX) + count,
             });
@@ -2381,13 +2236,24 @@ function loadLocations() {
     renderLocationCards(markers);
 }
 
+// Brand pins: grinder brown = roasters, cup blue = cafes, orange = SDCoffeeGuide.
+const PIN_COLORS = { roaster: '#8A5A2E', cafe: '#2F5AA8', review: '#E8720C', active: '#B85C38' };
+function pinIcon(color, scale) {
+    scale = scale || 1;
+    const w = Math.round(26 * scale), h = Math.round(36 * scale);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="36" viewBox="0 0 26 36"><path d="M13 35s11-12.1 11-21.5C24 6.6 19.1 1.5 13 1.5S2 6.6 2 13.5C2 22.9 13 35 13 35z" fill="${color}" stroke="#ffffff" stroke-width="2"/><circle cx="13" cy="13.5" r="4.6" fill="#ffffff"/></svg>`;
+    return {
+        url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg),
+        scaledSize: new google.maps.Size(w, h),
+        anchor: new google.maps.Point(w / 2, h),
+    };
+}
+
 function createMarker(location) {
     const hasReview = !!(location.coffeeDetails?.instagramReviewUrl);
-    const markerColor = hasReview
-        ? 'https://maps.google.com/mapfiles/ms/icons/orange-dot.png'
-        : location.basicInfo.type === 'roaster'
-            ? 'https://maps.google.com/mapfiles/ms/icons/green-dot.png'
-            : 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png';
+    const markerColor = pinIcon(hasReview
+        ? PIN_COLORS.review
+        : location.basicInfo.type === 'roaster' ? PIN_COLORS.roaster : PIN_COLORS.cafe);
     
     const marker = new google.maps.Marker({
         position: {
@@ -2478,137 +2344,82 @@ function createInfoWindowContent(location, custom) {
     const monIdx = jsDay === 0 ? 6 : jsDay - 1;
     const todayEntry = hours.weekdayDescriptions ? hours.weekdayDescriptions[monIdx] : '';
     const todayHours = todayEntry ? todayEntry.replace(/^\w+:\s*/, '') : '';
-    const isOnline = info.onlineOnly || location.basicInfo?.onlineOnly || false;
+    const isOnline = info.onlineOnly || false;
     const isRoaster = info.type === 'roaster';
-    const typeLabel = isOnline ? '🌐 Online Roaster' : (isRoaster ? '📍 Roaster' : '☕ Specialty Cafe');
-    const hasUserLocation = userLocationMarker !== null;
+    const kind = isOnline ? 'online' : isRoaster ? 'roaster' : 'cafe';
+    const typeLabel = isOnline ? 'Online Roaster' : (isRoaster ? 'Roaster' : 'Specialty Cafe');
+    const known = v => v && !/^unknown$/i.test(String(v).trim());
+    const slug = locationSlug(location);
 
-    let html = `<div class="info-window"><h3>${info.name}</h3>`;
+    let html = `<div class="info-window iw"><h3>${info.name}</h3>`;
 
-    // Line 1: type badge + address (clickable Google Maps link)
     const mapsUrl = contact.googleMapsUrl || (info.address.fullAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(info.address.fullAddress)}` : null);
-    const addrText = isOnline ? 'Online Only' : (info.address.street || info.address.fullAddress || '');
-    const addrLink = mapsUrl && addrText ? `<a href="${mapsUrl}" target="_blank" style="color:#5a8fc2; text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${addrText}</a>` : addrText;
-    html += `<div class="info-window-section" style="font-size:0.73rem; color:#666; margin-bottom:0.15rem;">`;
-    html += `<span style="font-weight:600; color:#8B6552; margin-right:0.4rem;">${typeLabel}</span>`;
-    if (addrText) html += `<span style="color:#bbb;">·</span> <span style="margin-left:0.3rem;">${addrLink}</span>`;
+    const addrText = isOnline ? 'Online only' : (info.address.street || info.address.fullAddress || '');
+    html += `<div class="iw-line"><span class="location-card-type ${kind}">${typeLabel}</span>`;
+    if (addrText) html += mapsUrl ? `<a href="${mapsUrl}" target="_blank" rel="noopener">${addrText}</a>` : `<span>${addrText}</span>`;
     html += `</div>`;
 
-    // Line 2: hours + website (only if either exists)
-    const line2Parts = [];
-    if (todayHours) line2Parts.push(`<span>🕐 ${todayHours}</span>`);
-    if (contact.website) line2Parts.push(`<a href="${contact.website}" target="_blank" style="color:#5a8fc2; text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">🌐 Website</a>`);
-    if (line2Parts.length) {
-        html += `<div class="info-window-section" style="font-size:0.72rem; color:var(--text-secondary); margin-bottom:0.25rem;">${line2Parts.join(' <span style="color:#ddd; margin:0 0.3rem;">·</span> ')}</div>`;
-    }
+    const line2 = [];
+    if (todayHours) line2.push(`<span>${SD_ICON('clock')}Today ${todayHours}</span>`);
+    if (contact.website) line2.push(`<a href="${contact.website}" target="_blank" rel="noopener">${SD_ICON('globe')}Website</a>`);
+    if (line2.length) html += `<div class="iw-line iw-muted">${line2.join('')}</div>`;
 
-    // Line 3: like button + community counts
+    // Likes + reviews
     const pinLikes   = communityData.likes[location.id] || 0;
     const pinReviews = (communityData.reviews[location.id] || []).length;
     const pinIsLiked = localStorage.getItem('liked_' + location.id) === 'true';
-    const likeBtnColor = pinIsLiked ? '#B85C38' : '#6B4E3D';
-    const likeBtnBorder = pinIsLiked ? '#B85C38' : '#C8B9AC';
-    const likeBtnStyle = `cursor:pointer;background:transparent;border:1px solid ${likeBtnBorder};color:${likeBtnColor};padding:0.18rem 0.55rem;font-size:0.7rem;font-family:'Libre Franklin',sans-serif;font-weight:600;line-height:1.4;`;
-    const reviewsUrl = `locations/${locationSlug(location)}#reviews`;
-    const linkStyle = `font-size:0.7rem;color:#C4A77D;text-decoration:none;`;
-    const likeCountHtml = pinLikes > 0 ? `<a id="map-like-count-${location.id}" href="${reviewsUrl}" style="${linkStyle}">${pinLikes} ${pinLikes === 1 ? 'like' : 'likes'}</a>` : `<span id="map-like-count-${location.id}" style="font-size:0.7rem;color:#C4A77D;"></span>`;
-    const reviewCountHtml = pinReviews > 0 ? `<a href="${reviewsUrl}" style="${linkStyle}">· 💬 ${pinReviews} review${pinReviews > 1 ? 's' : ''}</a>` : '';
-    html += `<div class="info-window-section" style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem;flex-wrap:wrap;"><button id="map-like-btn-${location.id}" onclick="toggleLikeFromMap('${location.id}',this)" style="${likeBtnStyle}">${pinIsLiked ? '♥ Liked' : '♡ Like'}</button>${likeCountHtml}${reviewCountHtml}</div>`;
+    const reviewsUrl = `locations/${slug}#reviews`;
+    const likeCountHtml = pinLikes > 0
+        ? `<a id="map-like-count-${location.id}" href="${reviewsUrl}">${pinLikes} ${pinLikes === 1 ? 'like' : 'likes'}</a>`
+        : `<span id="map-like-count-${location.id}"></span>`;
+    const reviewCountHtml = pinReviews > 0 ? `<a href="${reviewsUrl}">${pinReviews} review${pinReviews > 1 ? 's' : ''}</a>` : '';
+    html += `<div class="iw-line iw-social"><button id="map-like-btn-${location.id}" class="iw-like${pinIsLiked ? ' liked' : ''}" onclick="toggleLikeFromMap('${location.id}',this)">${SD_ICON('heart')}${pinIsLiked ? 'Liked' : 'Like'}</button>${likeCountHtml}${reviewCountHtml}</div>`;
 
-    // ── Coffee details from Sheet ──────────────────────────────────────
-    const hasAnyCustom = custom.description || custom.roastScale || custom.roastStyle ||
-                         custom.visitorExperience || custom.multipleLocations ||
-                         custom.amenities?.length || custom.roastersServed?.length ||
-                         location.legacyData?.originalDescription;
+    const infoDesc = custom.description || location.legacyData?.originalDescription || '';
+    const facts = [];
+    if (isRoaster) {
+        if (known(custom.roastScale)) facts.push(['Roast scale', custom.roastScale]);
+        if (known(custom.roastStyle)) facts.push(['Roast style', custom.roastStyle]);
+        if (!isOnline && known(custom.visitorExperience)) facts.push(['Visit', custom.visitorExperience.split(' (')[0]]);
+    } else if (custom.roastersServed?.filter(known).length) {
+        const rs = custom.roastersServed.filter(known);
+        facts.push(['Roasters', rs.slice(0, 2).join(', ') + (rs.length > 2 ? ` +${rs.length - 2}` : '')]);
+    }
+    const amen = mapAmenities(custom);
 
-    if (hasAnyCustom) {
+    if (infoDesc || facts.length || amen.length) {
         html += `<hr class="info-window-divider">`;
-
-        const infoDesc = custom.description || location.legacyData?.originalDescription || '';
-        if (infoDesc) {
-            html += `<div class="info-window-description">"${infoDesc}"</div>`;
-        }
-
-        const gridItems = [];
-        if (isRoaster) {
-            if (custom.roastScale) gridItems.push(['Roast Scale', custom.roastScale + ' Roaster']);
-            if (custom.visitorExperience) gridItems.push(['Experience', custom.visitorExperience.split(' (')[0]]);
-        } else {
-            if (custom.roastersServed?.length) {
-                const preview = custom.roastersServed.slice(0, 2).join(', ') + (custom.roastersServed.length > 2 ? ` +${custom.roastersServed.length - 2} more` : '');
-                gridItems.push(['Roasters', preview]);
-            }
-            if (custom.specialtyBarista) gridItems.push(['Specialty Barista', custom.specialtyBarista]);
-        }
-        if (custom.multipleLocations) gridItems.push(['Multiple Locations', custom.multipleLocations]);
-
-        if (gridItems.length) {
-            html += `<div style="display:grid;grid-template-columns:auto 1fr;gap:0.2rem 0.6rem;align-items:baseline;font-size:0.73rem;margin-bottom:0.5rem;">`;
-            gridItems.forEach(([label, val]) => {
-                html += `<span style="color:#a08070;font-weight:700;text-transform:uppercase;font-size:0.6rem;letter-spacing:0.05em;white-space:nowrap;">${label}</span>`;
-                html += `<span style="color:#3a2a1a;font-weight:500;">${val}</span>`;
-            });
-            html += `</div>`;
-        }
-
-        if (custom.amenities?.length || custom.brewingOptions?.length) {
-            const a = custom.amenities || [];
-            const br = custom.brewingOptions || [];
-            const amenityBits = [];
-            if (a.some(x => x.includes('Dog')))                                                          amenityBits.push('🐾 Dog Friendly');
-            if (a.some(x => x.includes('Wifi') || x.includes('Working')))                               amenityBits.push('💻 WiFi');
-            if (a.some(x => x.includes('Food') || x.includes('Pastries')))                              amenityBits.push('🥐 Food');
-            if (a.some(x => x.includes('Beans Online')))                                                 amenityBits.push('🛒 Online Beans');
-            if (a.some(x => x.includes('Espresso Options')) || br.some(x => x.includes('Espresso Bean'))) amenityBits.push('☕ Espresso Options');
-            if (a.some(x => x.includes('Decaf'))             || br.some(x => x.includes('Decaf')))      amenityBits.push('🌙 Decaf Espresso');
-            if (a.some(x => x.includes('Seating')))                                                      amenityBits.push('🪑 Seating');
-            if (a.some(x => x.includes('Pour Over'))         || br.some(x => x.includes('Pour Over')))  amenityBits.push('🫖 Pour Over');
-            if (amenityBits.length) {
-                html += `<div class="info-window-badges-row">`;
-                amenityBits.forEach(b => { html += `<span class="info-window-badge yes">${b}</span>`; });
-                html += `</div>`;
-            }
-        }
+        if (infoDesc) html += `<p class="iw-desc">${infoDesc}</p>`;
+        if (facts.length) html += `<dl class="iw-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+        if (amen.length) html += `<div class="card-amenities">${amen.map(([ic, l]) => `<span>${SD_ICON(ic)}${l}</span>`).join('')}</div>`;
     }
 
-    // ── Highlight badge ────────────────────────────────────────────────
     if (highlightByLocation[location.id]) {
         const hl = highlightByLocation[location.id];
-        html += `<div style="margin-top:0.5rem;padding:0.5rem 0.6rem;background:#fff8f0;border:1px solid #d9b9a0;border-radius:4px;font-size:0.72rem;">`;
-        html += `<span style="font-weight:700;color:#8B1A1A;text-transform:uppercase;letter-spacing:0.06em;font-size:0.65rem;">🎙️ Roaster Deep Dive &nbsp;·&nbsp;</span><a href="/highlight.html?id=${hl.id}&from=map" style="color:#8B1A1A;font-weight:600;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Read the Interview →</a>`;
-        html += `</div>`;
+        html += `<a class="iw-feature" href="/highlight.html?id=${hl.id}&from=map">${SD_ICON('mic')}<span><strong>Roaster deep dive</strong> Read the interview</span></a>`;
     }
-
-    // ── SDCoffeeGuide Review badge ─────────────────────────────────────
     if (location.coffeeDetails?.instagramReviewUrl) {
-        const locSlugIg = slugify(location.basicInfo.name);
-        html += `<div style="margin-top:0.5rem;padding:0.4rem 0.6rem;background:#fff3e8;border:1px solid #e6b478;border-radius:4px;font-size:0.72rem;">`;
-        html += `<span style="font-weight:700;color:var(--sdcg-ink);text-transform:uppercase;letter-spacing:0.06em;font-size:0.65rem;">📸 SDCoffeeGuide Review &nbsp;·&nbsp;</span><a href="/locations/${locationSlug(location)}#sdcoffeeguide" style="color:var(--sdcg-ink);font-weight:600;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">See Details</a>`;
-        html += `</div>`;
+        html += `<a class="iw-feature sdcg" href="/locations/${slug}#sdcoffeeguide">${SD_ICON('instagram')}<span><strong>SDCoffeeGuide review</strong> See the drinks</span></a>`;
     }
 
-    // ── Buttons ────────────────────────────────────────────────────────
-    const shareUrl = `${window.location.origin}/locations/${locationSlug(location)}`;
-
-    // 2-column grid: View Details | Suggest Edit on row 1, Directions | Share on row 2
-    const bStyle = 'display:block;width:100%;box-sizing:border-box;text-align:center;';
-    const primaryBtn = `<a href="locations/${locationSlug(location)}" class="directions-btn" style="${bStyle}background:#6F4E37;color:white !important;">&#128203; View Details</a>`;
-    const editBtn    = `<a href="edit.html?id=${location.id}&return=map.html" class="directions-btn" style="${bStyle}background:transparent;color:#6B4E3D !important;border-color:#C8B9AC;">&#9999;&#65039; Suggest Edit</a>`;
-    const shareBtn   = `<button onclick="copyShareLink('${shareUrl}', this)" class="directions-btn" style="${bStyle}background:transparent;color:#6B4E3D !important;border-color:#C8B9AC;cursor:pointer;">&#128279; Share</button>`;
-
-    let row2 = '';
-    if (hasUserLocation && !isOnline) {
-        const lat = info.address.coordinates.lat;
-        const lng = info.address.coordinates.lng;
-        const userPos = userLocationMarker.getPosition();
-        const directionsUrl = `https://www.google.com/maps/dir/${userPos.lat()},${userPos.lng()}/${lat},${lng}`;
-        const dirBtn = `<a href="${directionsUrl}" target="_blank" class="directions-btn" style="${bStyle}background:#2e7d32;color:white !important;">&#129517; Directions</a>`;
-        row2 = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.3rem;">${dirBtn}${shareBtn}</div>`;
-    } else {
-        row2 = shareBtn;
+    // Actions
+    const shareUrl = `${window.location.origin}/locations/${slug}`;
+    let dirUrl = '';
+    if (!isOnline && info.address?.coordinates) {
+        const { lat, lng } = info.address.coordinates;
+        if (userLocationMarker) {
+            const p = userLocationMarker.getPosition();
+            dirUrl = `https://www.google.com/maps/dir/${p.lat()},${p.lng()}/${lat},${lng}`;
+        } else {
+            const pid = location.googleData?.placeId;
+            dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}${pid ? `&destination_place_id=${pid}` : ''}`;
+        }
     }
-
-    html += `<div style="margin-top:0.5rem;display:grid;grid-template-columns:1fr 1fr;gap:0.3rem 0.3rem;">${primaryBtn}${editBtn}</div><div style="margin-top:0.3rem;">${row2}</div></div>`;
+    html += `<div class="iw-actions">
+        <a href="locations/${slug}" class="iw-btn primary">View details</a>
+        ${dirUrl ? `<a href="${dirUrl}" target="_blank" rel="noopener" class="iw-btn">${SD_ICON('directions')}Directions</a>` : ''}
+        <button type="button" onclick="copyShareLink('${shareUrl}', this)" class="iw-btn">${SD_ICON('link')}Share</button>
+    </div><a href="edit.html?id=${location.id}&return=map.html" class="iw-edit">${SD_ICON('edit')}Suggest an edit</a></div>`;
     return html;
 }
 
@@ -2840,7 +2651,7 @@ function setupEventListeners() {
                 onBtn.style.color = '';
                 onBtn.style.borderColor = '';
                 onBtn.setAttribute('aria-pressed', 'false');
-                onBtn.textContent = '🕐 Open Now';
+                onBtn.innerHTML = SD_ICON('clock') + 'Open Now';
             }
         }
         // Reset all type filters back to checked
@@ -3193,7 +3004,7 @@ function showLocationError(message) {
 
 function showUserLocation() {
     const floatBtn = document.getElementById('mapFloatNearMe');
-    const resetBtn = () => { if (floatBtn) { floatBtn.disabled = false; floatBtn.textContent = '📍'; } };
+    const resetBtn = () => { if (floatBtn) { floatBtn.disabled = false; floatBtn.innerHTML = SD_ICON('locate'); } };
     if (floatBtn) { floatBtn.disabled = true; floatBtn.textContent = '⏳'; }
 
     // No else branch here previously: on a browser without geolocation the button
@@ -3850,8 +3661,8 @@ function updateVisibleCount(count) {
             const onlineOnly = !document.getElementById('filterRoasters')?.checked
                             && !document.getElementById('filterCafes')?.checked;
             si.placeholder = onlineOnly
-                ? `${count} Online Roasters — Scroll Up for More`
-                : `${count} Locations in View — Scroll Up for More`;
+                ? `${count} online roasters · swipe up`
+                : `${count} spots in view · swipe up`;
         }
     }
 }
@@ -3997,11 +3808,26 @@ function attachScrollObserver(container) {
     if (sentinel) _scrollObserver.observe(sentinel);
 }
 
+function mapAmenities(custom) {
+    const a = custom.amenities || [];
+    const br = custom.brewingOptions || [];
+    const out = [];
+    if (a.some(x => x.includes('Wifi') || x.includes('Working'))) out.push(['wifi', 'WiFi']);
+    if (a.some(x => x.includes('Food') || x.includes('Pastries'))) out.push(['food', 'Food']);
+    if (a.some(x => x.includes('Dog'))) out.push(['paw', 'Dogs']);
+    if (a.some(x => x.includes('Pour Over')) || br.some(x => x.includes('Pour Over'))) out.push(['filter', 'Pour over']);
+    if (a.some(x => x.includes('Espresso Options')) || br.some(x => x.includes('Espresso Bean'))) out.push(['cup', 'Espresso options']);
+    if (a.some(x => x.includes('Decaf')) || br.some(x => x.includes('Decaf'))) out.push(['moon', 'Decaf']);
+    if (a.some(x => x.includes('Beans Online'))) out.push(['package', 'Beans online']);
+    return out;
+}
+
 function renderCard(loc) {
         const info = loc.basicInfo;
         const custom = sheetDataByLocation[loc.id] || {};
         const isRoaster = info.type === 'roaster';
         const isOnline = info.onlineOnly || false;
+        const known = v => v && !/^unknown$/i.test(String(v).trim());
 
         // Photo - use self-hosted localImage to avoid live Places API calls
         const photoUrl = loc.localImage || null;
@@ -4016,76 +3842,47 @@ function renderCard(loc) {
         if (userLatLng && info.address && info.address.coordinates) {
             const coords = info.address.coordinates;
             const km = getDistanceKm(userLatLng.lat, userLatLng.lng, coords.lat, coords.lng);
-            const miles = (km * 0.621371).toFixed(1);
-            distHtml = `<div style="font-size:0.68rem; color:var(--text-muted); margin-bottom:0.2rem;">📍 ${miles} mi away</div>`;
+            distHtml = `<span class="card-dist">${SD_ICON('locate')}${(km * 0.621371).toFixed(1)} mi</span>`;
         }
 
-        // Coffee details lines
-        let detailLines = '';
-        if (custom && Object.keys(custom).length) {
-            const lines = [];
-
-            // Roast scale + visitor experience (roasters)
-            if (isRoaster) {
-                if (custom.roastScale) lines.push(`<div class="card-detail-line">☕ ${custom.roastScale} Roaster</div>`);
-                if (custom.visitorExperience) lines.push(`<div class="card-detail-line">🏠 ${custom.visitorExperience}</div>`);
-            } else {
-                if (custom.specialtyBarista) lines.push(`<div class="card-detail-line">👨‍🍳 Specialty Barista: ${custom.specialtyBarista}</div>`);
-                if (custom.roastersServed && custom.roastersServed.length) {
-                    const preview = custom.roastersServed.slice(0, 2).join(', ') + (custom.roastersServed.length > 2 ? ` +${custom.roastersServed.length - 2} more` : '');
-                    lines.push(`<div class="card-detail-line">☕ ${preview}</div>`);
-                }
-            }
-
-            // Multiple locations
-            if (custom.multipleLocations) {
-                lines.push(`<div class="card-detail-line">📍 Multiple Locations: ${custom.multipleLocations}</div>`);
-            }
-
-            // Amenities inline
-            if ((custom.amenities && custom.amenities.length) || (custom.brewingOptions && custom.brewingOptions.length)) {
-                const a = custom.amenities || [];
-                const br = custom.brewingOptions || [];
-                const amenityBits = [];
-                if (a.some(x => x.includes('Dog')))                                                          amenityBits.push('🐾 Dog Friendly');
-                if (a.some(x => x.includes('Wifi') || x.includes('Working')))                               amenityBits.push('💻 WiFi');
-                if (a.some(x => x.includes('Food') || x.includes('Pastries')))                              amenityBits.push('🥐 Food');
-                if (a.some(x => x.includes('Beans Online')))                                                 amenityBits.push('🛒 Online Beans');
-                if (a.some(x => x.includes('Espresso Options')) || br.some(x => x.includes('Espresso Bean'))) amenityBits.push('☕ Espresso Options');
-                if (a.some(x => x.includes('Decaf'))             || br.some(x => x.includes('Decaf')))      amenityBits.push('🌙 Decaf Espresso');
-                if (a.some(x => x.includes('Seating')))                                                      amenityBits.push('🪑 Seating');
-                if (a.some(x => x.includes('Pour Over'))         || br.some(x => x.includes('Pour Over')))  amenityBits.push('🫖 Pour Over');
-                if (amenityBits.length) lines.push(`<div class="card-detail-line" style="color:var(--text-muted);">${amenityBits.join(' · ')}</div>`);
-            }
-
-            // Full description
-            const cardDesc = custom.description || loc.legacyData?.originalDescription || '';
-            if (cardDesc) {
-                lines.push(`<div class="card-detail-line card-description">"${cardDesc}"</div>`);
-            }
-
-            // Community Deal label
-            if (custom.promoCode || custom.promoOffer) {
-                lines.push(`<div class="card-detail-line" style="font-weight:700; color:#2e7d32; margin-top:0.35rem;">☕ Community Deal${custom.promoCode ? ` — use code <strong>${custom.promoCode}</strong>` : ''}</div>`);
-            }
-
-            // Partner shop link
-            if (custom.shopUrl) {
-                const shopUrl = /^https?:\/\//i.test(custom.shopUrl) ? custom.shopUrl : 'https://' + custom.shopUrl;
-                const shopLabel = custom.promoOffer || 'Order beans online';
-                lines.push(`<div class="card-detail-line" style="margin-top:0.2rem;"><a class="card-shop-link" href="${shopUrl}" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()" style="color:var(--accent-red-ink);font-size:0.75rem;text-decoration:none;">🛒 ${shopLabel} ↗</a></div>`);
-            }
-
-            detailLines = lines.join('');
+        // One compact meta line
+        const meta = [];
+        if (isRoaster) {
+            if (known(custom.roastScale)) meta.push(`${custom.roastScale} roaster`);
+            if (!isOnline && known(custom.visitorExperience)) meta.push(custom.visitorExperience.split(' (')[0]);
+        } else if (custom.roastersServed && custom.roastersServed.filter(known).length) {
+            const rs = custom.roastersServed.filter(known);
+            meta.push('Serves ' + rs.slice(0, 2).join(', ') + (rs.length > 2 ? ` +${rs.length - 2}` : ''));
         }
+        if (custom.multipleLocations === 'Yes') meta.push('Multiple locations');
 
-
-
-        // Community likes + review count for this card
+        // Badges
         const locLikes   = communityData.likes[loc.id] || 0;
         const locReviews = (communityData.reviews[loc.id] || []).length;
-        const likesInline = locLikes > 0 ? `<span style="font-size:0.78rem;color:var(--accent-red-ink);white-space:nowrap;font-weight:600;flex-shrink:0;">♥ ${locLikes}</span>` : '';
-        const reviewsHtml = locReviews > 0 ? `<div class="card-detail-line" style="color:#C4A77D;">💬 ${locReviews} review${locReviews > 1 ? 's' : ''}</div>` : '';
+        const badges = [];
+        if (highlightByLocation[loc.id]) badges.push(`<span class="card-badge interview">${SD_ICON('mic')}Interview</span>`);
+        if (loc.coffeeDetails?.instagramReviewUrl) badges.push(`<span class="card-badge sdcg">${SD_ICON('instagram')}SDCoffeeGuide</span>`);
+        if (locReviews > 0) badges.push(`<span class="card-badge">${SD_ICON('message')}${locReviews}</span>`);
+
+        const amen = mapAmenities(custom);
+        const amenHtml = amen.length
+            ? `<div class="card-amenities">${amen.slice(0, 4).map(([ic, label]) => `<span>${SD_ICON(ic)}${label}</span>`).join('')}${amen.length > 4 ? `<span class="more">+${amen.length - 4}</span>` : ''}</div>`
+            : '';
+
+        const cardDesc = custom.description || loc.legacyData?.originalDescription || '';
+
+        let dealHtml = '';
+        if (custom.promoCode || custom.promoOffer) {
+            dealHtml += `<div class="card-deal">${SD_ICON('tag')}Community deal${custom.promoCode ? `: code <strong>${custom.promoCode}</strong>` : ''}</div>`;
+        }
+        if (custom.shopUrl) {
+            const shopUrl = /^https?:\/\//i.test(custom.shopUrl) ? custom.shopUrl : 'https://' + custom.shopUrl;
+            dealHtml += `<a class="card-shop-link" href="${shopUrl}" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">${SD_ICON('bag')}${custom.promoOffer || 'Order beans online'}</a>`;
+        }
+
+        const kind = isOnline ? 'online' : isRoaster ? 'roaster' : 'cafe';
+        const typeLabel = isOnline ? 'Online Roaster' : isRoaster ? 'Roaster' : 'Specialty Cafe';
+        const hood = !isOnline && known(loc.coffeeDetails?.neighborhood) ? loc.coffeeDetails.neighborhood : '';
 
         return `
         <div class="location-card${highlightByLocation[loc.id] ? ' featured-interview' : ''}${loc.coffeeDetails?.instagramReviewUrl ? ' has-ig-review' : ''}" data-id="${loc.id}"
@@ -4094,17 +3891,20 @@ function renderCard(loc) {
             <a class="location-card-link" href="locations/${locationSlug(loc)}" onclick="return onCardClick(event, '${loc.id}')"><span class="visually-hidden">${info.name}</span></a>
             ${imgHtml}
             <div class="location-card-body">
-                <div class="location-card-name">${info.name}</div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
-                    <div class="location-card-type ${isOnline ? 'online' : isRoaster ? 'roaster' : 'cafe'}" style="margin-bottom:0;">${(() => { const typeLabel = isOnline ? '🌐 Online Roaster' : isRoaster ? '📍 Roaster' : '☕ Specialty Cafe'; const hood = loc.coffeeDetails?.neighborhood; return hood ? `${typeLabel} · ${hood}` : typeLabel; })()}</div>
-                    ${likesInline}
+                <div class="card-head">
+                    <div class="location-card-name">${info.name}</div>
+                    ${locLikes > 0 ? `<span class="card-likes">${SD_ICON('heart')}${locLikes}</span>` : ''}
                 </div>
-                ${distHtml}
-                ${reviewsHtml}
-                ${highlightByLocation[loc.id] ? `<div style="font-size:0.7rem; font-weight:700; color:var(--accent-red-ink); margin-bottom:0.25rem;">🎙️ Featured Interview</div>` : ''}
-                ${loc.coffeeDetails?.instagramReviewUrl ? `<div style="font-size:0.7rem; font-weight:700; color:var(--sdcg-ink); margin-bottom:0.25rem;">📸 SDCoffeeGuide Review</div>` : ''}
-                ${detailLines}
-
+                <div class="card-topline">
+                    <span class="location-card-type ${kind}">${typeLabel}</span>
+                    ${hood ? `<span class="card-hood">${hood}</span>` : ''}
+                    ${distHtml}
+                </div>
+                ${meta.length ? `<div class="card-meta">${meta.join(' · ')}</div>` : ''}
+                ${badges.length ? `<div class="card-badges">${badges.join('')}</div>` : ''}
+                ${amenHtml}
+                ${cardDesc ? `<p class="card-description">${cardDesc}</p>` : ''}
+                ${dealHtml}
             </div>
         </div>`;
 }
@@ -4126,7 +3926,7 @@ function copyShareLink(url, btn) {
     const origHTML  = btn.innerHTML;
     const origStyle = btn.getAttribute('style');
     const copy = () => {
-        btn.innerHTML = '✅ Copied!';
+        btn.innerHTML = SD_ICON('check') + 'Copied!';
         btn.style.color = '#2e7d32';
         btn.style.borderColor = '#2e7d32';
         setTimeout(() => {
@@ -4161,9 +3961,8 @@ async function toggleLikeFromMap(locId, btn) {
         localStorage.setItem('liked_' + locId, String(data.liked));
         communityData.likes[locId] = data.newCount;
 
-        btn.textContent = data.liked ? '♥ Liked' : '♡ Like';
-        btn.style.color = data.liked ? '#B85C38' : '#6B4E3D';
-        btn.style.borderColor = data.liked ? '#B85C38' : '#C8B9AC';
+        btn.innerHTML = SD_ICON('heart') + (data.liked ? 'Liked' : 'Like');
+        btn.classList.toggle('liked', !!data.liked);
 
         const countEl = document.getElementById('map-like-count-' + locId);
         if (countEl) {
@@ -4202,7 +4001,7 @@ function highlightMarker(locationId, on) {
     if (!marker) return;
     if (on) {
         marker._origIcon = marker.getIcon();
-        marker.setIcon('https://maps.google.com/mapfiles/ms/icons/yellow-dot.png');
+        marker.setIcon(pinIcon(PIN_COLORS.active, 1.3));
         marker.setZIndex(google.maps.Marker.MAX_ZINDEX + 1);
     } else {
         if (marker._origIcon) marker.setIcon(marker._origIcon);
@@ -4242,11 +4041,11 @@ function selectLocationCard(locationId) {
         const si = document.getElementById('searchInput');
         if (si) {
             const count = document.getElementById('visibleCount')?.textContent || '—';
-            si.placeholder = `${count} Locations in View — Scroll Up for More`;
+            si.placeholder = `${count} spots in view · swipe up`;
             si.readOnly = true;
         }
         const hint = document.getElementById('sheetPeekHint');
-        if (hint) hint.textContent = '↑  Swipe Up To Browse';
+        if (hint) hint.textContent = 'Swipe up for the list';
     }
 
     // Zoom in and open info window on map
@@ -4296,7 +4095,7 @@ function setSort(mode) {
         const hint = document.getElementById('locationHint');
         if (hint) {
             hint.style.display = 'block';
-            hint.textContent = '📍 Getting your location…';
+            hint.textContent = 'Getting your location…';
         }
         // Trigger geolocation — reuse the existing showUserLocation logic
         showUserLocation();
@@ -4346,7 +4145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function peekPlaceholder() {
             const count = document.getElementById('visibleCount')?.textContent || '—';
-            return `${count} Locations in View — Scroll Up for More`;
+            return `${count} spots in view · swipe up`;
         }
         let touchStartY = 0;
         let startTranslate = 0;
@@ -4370,7 +4169,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (floatBtn) floatBtn.classList.add('hidden');
                 const floatClearBtn = document.getElementById('mapFloatClearFilters');
                 if (floatClearBtn) floatClearBtn.classList.add('hidden');
-                if (hint) hint.textContent = '↓  Scroll Down for Map View';
+                if (hint) hint.textContent = 'Swipe down for the map';
                 if (window.innerWidth <= 768 && searchInput) {
                     searchInput.placeholder = PLACEHOLDER_EXPANDED;
                     searchInput.readOnly = false;
@@ -4381,7 +4180,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const floatClear = document.getElementById('mapFloatClearFilters');
                 const filtersActive = document.getElementById('toggleFilters')?.classList.contains('filters-active');
                 if (floatClear) floatClear.classList.toggle('hidden', !filtersActive);
-                if (hint) hint.textContent = '↑  Swipe Up To Browse';
+                if (hint) hint.textContent = 'Swipe up for the list';
                 if (window.innerWidth <= 768 && searchInput) {
                     searchInput.placeholder = peekPlaceholder();
                     searchInput.readOnly = true;
@@ -4570,7 +4369,7 @@ document.addEventListener('DOMContentLoaded', () => {
             chips.push({ label: 'Open Now', reset: () => {
                 openNowActive = false;
                 const onBtn = document.getElementById('openNowBtn');
-                if (onBtn) { onBtn.style.background = ''; onBtn.style.color = ''; onBtn.style.borderColor = ''; onBtn.setAttribute('aria-pressed', 'false'); onBtn.textContent = '🕐 Open Now'; }
+                if (onBtn) { onBtn.style.background = ''; onBtn.style.color = ''; onBtn.style.borderColor = ''; onBtn.setAttribute('aria-pressed', 'false'); onBtn.innerHTML = SD_ICON('clock') + 'Open Now'; }
             }});
         chips.forEach(({ label, reset }) => {
             const chip = document.createElement('span');
@@ -4747,7 +4546,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.style.color = openNowActive ? 'white' : '';
         btn.style.borderColor = openNowActive ? '#2e7d32' : '';
         btn.setAttribute('aria-pressed', String(openNowActive));
-        btn.textContent = '🕐 Open Now';
+        btn.innerHTML = SD_ICON('clock') + 'Open Now';
 
         // Show coverage hint tooltip briefly when activating
         if (openNowActive) {

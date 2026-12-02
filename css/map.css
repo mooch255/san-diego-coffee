@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Map page (map.html) — Phase 3 redesign, 2026-12.
+   Loaded AFTER the page's inline <style>, so these rules win.
+   Pin colours live in JS (PIN_COLORS in map.html) and must match these:
+   roaster #8A5A2E (grinder wood) · cafe #2F5AA8 (cup blue) · review #E8720C.
+   ========================================================================== */
+
+:root {
+  --pin-roaster: #8A5A2E;
+  --pin-cafe: #2F5AA8;
+  --pin-review: #E8720C;
+}
+
+/* ── Control buttons (Filters / Clear / Open Now) ────────────────────────── */
+.button-row button { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; border-radius: var(--radius-sm); }
+.button-row .icon { width: 16px; height: 16px; flex-shrink: 0; }
+#clearBtn { border-color: var(--border-strong) !important; }
+#clearBtn:hover { border-color: var(--coffee-brown) !important; }
+.sort-btn { display: inline-flex; align-items: center; gap: 0.3rem; }
+.sort-btn .icon { width: 13px; height: 13px; }
+
+/* ── Type pills: colours match the pins ──────────────────────────────────── */
+.type-pill { gap: 0.45rem; }
+.pill-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: currentColor; opacity: 0.85; }
+.type-pill--roaster .pill-dot { background: var(--pin-roaster); }
+.type-pill--cafe .pill-dot { background: var(--pin-cafe); }
+.type-pill--online .pill-dot { background: var(--latte); }
+.type-pill--roaster.active { background: var(--grinder-tint); color: #6E4520; border-color: #D9BFA2; }
+.type-pill--cafe.active { background: var(--sd-blue-tint); color: var(--pin-cafe); border-color: #B7CDE8; }
+.type-pill--online.active { background: #F4EEE6; color: var(--warm-brown); border-color: #DCCDBB; }
+.type-pill:hover, .type-pill.active:hover { background: inherit; }
+
+/* ── Amenity / featured toggles ──────────────────────────────────────────── */
+.amenity-toggle { display: inline-flex; align-items: center; gap: 0.4rem; }
+.amenity-toggle .icon { width: 15px; height: 15px; color: var(--accent-red); }
+.amenity-toggle.active .icon { color: currentColor; }
+
+/* ── Location cards ──────────────────────────────────────────────────────── */
+.location-card { border-radius: var(--radius-md); }
+.location-card-link { border-radius: var(--radius-md); }
+.location-card-img, .location-card-img-placeholder { border-radius: var(--radius-sm); }
+
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+.card-head .location-card-name { margin-bottom: 0.3rem; }
+.card-likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-red-ink);
+}
+.card-likes .icon { width: 13px; height: 13px; fill: currentColor; }
+
+.card-topline { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.5rem; margin-bottom: 0.35rem; }
+.location-card-type {
+  border-radius: var(--radius-pill);
+  padding: 0.18rem 0.55rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0;
+}
+.location-card-type.roaster { color: #6E4520; background: var(--grinder-tint); }
+.location-card-type.cafe { color: var(--pin-cafe); background: var(--sd-blue-tint); }
+.location-card-type.online { color: var(--warm-brown); background: #F1EAE1; }
+.card-hood { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); }
+.card-dist { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.7rem; color: var(--text-muted); }
+.card-dist .icon { width: 12px; height: 12px; }
+
+.card-meta { font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 0.35rem; line-height: 1.4; }
+
+.card-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.4rem; }
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--white);
+}
+.card-badge .icon { width: 12px; height: 12px; }
+.card-badge.interview { color: var(--accent-red-ink); border-color: rgba(184, 92, 56, 0.3); background: rgba(184, 92, 56, 0.06); }
+.card-badge.sdcg { color: #A24E06; border-color: rgba(232, 114, 12, 0.35); background: rgba(232, 114, 12, 0.07); }
+
+.card-amenities { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; margin-bottom: 0.4rem; }
+.card-amenities span { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.7rem; color: var(--text-secondary); }
+.card-amenities .icon { width: 13px; height: 13px; color: var(--accent-red); }
+.card-amenities .more { color: var(--text-muted); font-weight: 600; }
+
+.card-description {
+  font-family: var(--font-read);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #4A3A2E;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+}
+
+.card-deal { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.4rem; font-size: 0.72rem; font-weight: 700; color: #2D6A4F; }
+.card-deal .icon { width: 13px; height: 13px; }
+.card-shop-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-red-ink);
+  text-decoration: none;
+}
+.card-shop-link .icon { width: 13px; height: 13px; }
+.card-shop-link:hover { text-decoration: underline; }
+
+/* ── Legend ──────────────────────────────────────────────────────────────── */
+.map-legend { border-radius: var(--radius-md); box-shadow: var(--shadow-2); border: 1px solid var(--border-subtle); }
+.map-legend-item { display: flex; align-items: center; gap: 0.45rem; }
+.legend-pin { flex-shrink: 0; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+
+/* ── Mobile sheet + floating buttons ─────────────────────────────────────── */
+.sheet-peek-hint { text-transform: none; letter-spacing: 0.01em; font-weight: 700; }
+.map-float-nearme .icon { width: 20px; height: 20px; color: var(--espresso); }
+.map-float-nearme { border-color: var(--border-strong) !important; }
+.map-float-clearfilters { display: inline-flex; align-items: center; gap: 0.35rem; }
+.map-float-clearfilters .icon { width: 14px; height: 14px; }
+
+/* ── Info window ─────────────────────────────────────────────────────────── */
+.iw { font-family: var(--font-body); max-width: 300px; }
+.iw h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--espresso); line-height: 1.2; margin-bottom: 0.45rem; }
+.iw-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.6rem; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
+.iw-line a { color: var(--accent-red-ink); text-decoration: none; font-weight: 600; }
+.iw-line a:hover { text-decoration: underline; }
+.iw-line .icon { width: 13px; height: 13px; margin-right: 0.2rem; }
+.iw-muted span, .iw-muted a { display: inline-flex; align-items: center; }
+.iw-social a, .iw-social span { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+.iw button.iw-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 30px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--coffee-brown);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.iw button.iw-like:hover { background: var(--cream); border-color: var(--accent-red); color: var(--accent-red-ink); }
+.iw button.iw-like .icon { width: 13px; height: 13px; margin: 0; }
+.iw button.iw-like.liked { color: var(--accent-red-ink); border-color: var(--accent-red); }
+.iw button.iw-like.liked .icon { fill: currentColor; }
+
+.iw-desc {
+  font-family: var(--font-read);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #4A3A2E;
+  margin: 0 0 0.5rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+.iw-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.7rem; margin: 0 0 0.5rem; font-size: 0.74rem; }
+.iw-facts dt { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); align-self: center; }
+.iw-facts dd { margin: 0; color: var(--espresso); font-weight: 600; }
+
+.iw-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(184, 92, 56, 0.25);
+  background: rgba(184, 92, 56, 0.05);
+  border-radius: var(--radius-sm);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.iw-feature strong { color: var(--accent-red-ink); margin-right: 0.25rem; }
+.iw-feature .icon { width: 16px; height: 16px; color: var(--accent-red); flex-shrink: 0; }
+.iw-feature.sdcg { border-color: rgba(232, 114, 12, 0.3); background: rgba(232, 114, 12, 0.06); }
+.iw-feature.sdcg strong, .iw-feature.sdcg .icon { color: #A24E06; }
+.iw-feature:hover { border-color: var(--accent-red); }
+
+.iw-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin-top: 0.65rem; }
+.iw .iw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--espresso) !important;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.iw .iw-btn .icon { width: 14px; height: 14px; }
+.iw .iw-btn:hover { background: var(--cream); border-color: var(--espresso); }
+.iw .iw-btn.primary { grid-column: 1 / -1; background: var(--accent-red); border-color: var(--accent-red); color: #fff !important; }
+.iw .iw-btn.primary:hover { background: var(--accent-red-ink); border-color: var(--accent-red-ink); }
+.iw .iw-edit { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-decoration: none; }
+.iw .iw-edit .icon { width: 13px; height: 13px; }
+.iw .iw-edit:hover { color: var(--accent-red-ink); text-decoration: underline; }
+
+/* ── Desktop filters: always fully visible, never scroll inside ───────────
+   The panel sits in the sidebar's flex column; without this it gets squeezed
+   by the card list and scrolls internally on shorter laptop screens. Here it
+   keeps its natural height and the card list below shrinks instead. Toggles
+   are a touch more compact so each group fits on as few rows as possible. */
+@media (min-width: 769px) {
+  .filters-panel.expanded { flex-shrink: 0; max-height: none; overflow: visible; }
+  .filters-inner { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .type-toggle-pills { gap: 0.45rem; }
+  .filters-amenity-row { padding: 0.5rem 1rem 0.6rem; gap: 0.5rem; }
+  .filters-amenity-row[style] { padding-bottom: 0.7rem !important; gap: 0.5rem !important; }
+  .amenity-toggles { gap: 0.35rem; }
+  .amenity-toggle { min-height: 30px; padding: 0.25rem 0.7rem; font-size: 0.68rem; white-space: nowrap; }
+  .amenity-toggle .icon { width: 14px; height: 14px; }
+}
+@media (min-width: 769px) {
+  /* The open panel is a fixed overlay (positioned by JS). Its old 50vh cap made
+     it scroll internally on laptops; size it to its content like mobile does. */
+  #filtersPanel.expanded,
+  #filtersPanel.overlay-open { max-height: none; overflow: visible; }
+}

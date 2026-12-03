@@ -193,6 +193,19 @@ if (guides) guides.forEach(g => {
   if (g.cardImage && g.cardImage !== g.heroImage) checkImage('IMG', 'warn', `guide ${g.id} cardImage`, g.cardImage);
 });
 
+// Physical (non online-only) locations need real coordinates inside San Diego County.
+// A blank address in admin syncs as lat/lng 0,0, which the map plots off West Africa.
+// Fix in admin: either add the address/placeId, or tick "Online-only (no physical storefront)".
+if (locations) {
+  locations.forEach(l => {
+    if (l.basicInfo && l.basicInfo.onlineOnly) return;
+    const c = l.basicInfo && l.basicInfo.address && l.basicInfo.address.coordinates;
+    const ok = c && Number.isFinite(c.lat) && Number.isFinite(c.lng)
+      && c.lat > 32.5 && c.lat < 33.55 && c.lng > -117.65 && c.lng < -116.05;
+    if (!ok) err('GEO', `location ${l.id} (${l.basicInfo && l.basicInfo.name}) has coordinates ${JSON.stringify(c)} outside San Diego County. Add an address/placeId in admin, or tick "Online-only (no physical storefront)".`);
+  });
+}
+
 // ── D. Consistency (WARN) ────────────────────────────────────────────────────────
 
 // instagramReviewUrl  <->  SDCG_RATINGS (canonical-workflow divergence)

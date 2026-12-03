@@ -249,3 +249,83 @@
   #filtersPanel.expanded,
   #filtersPanel.overlay-open { max-height: none; overflow: visible; }
 }
+
+/* ── Type pills: unmistakable on/off (2026-12-03) ─────────────────────────
+   ON  = solid fill in the pin colour, white text, white circle with a check.
+   OFF = white, hollow circle, muted text. */
+.type-pill {
+  --pill-color: var(--warm-brown);
+  background: var(--white);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-muted);
+  font-weight: 700;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.type-pill--roaster { --pill-color: var(--pin-roaster); }
+.type-pill--cafe    { --pill-color: var(--pin-cafe); }
+.type-pill--online  { --pill-color: var(--warm-brown); }
+
+.type-pill .pill-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pill-color);
+  background: transparent;
+  opacity: 1;
+  flex-shrink: 0;
+}
+.type-pill.active,
+.type-pill--roaster.active,
+.type-pill--cafe.active,
+.type-pill--online.active {
+  background: var(--pill-color);
+  border-color: var(--pill-color);
+  color: #fff;
+}
+.type-pill.active .pill-dot { background: #fff; border-color: #fff; }
+.type-pill.active .pill-dot::after {
+  content: '';
+  position: absolute;
+  left: 4.5px;
+  top: 1.5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--pill-color);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.type-pill .filter-count { opacity: 0.75; color: inherit; }
+.type-pill.active .filter-count { opacity: 0.9; }
+
+.type-pill:not(.active):hover { background: var(--warm-white); border-color: var(--pill-color); color: var(--espresso); }
+.type-pill.active:hover { background: var(--pill-color); filter: brightness(1.08); }
+
+/* ── Type pills, quieter version (2026-12-03, replaces the solid fill) ─────
+   Same weight/size/border language as the amenity toggles.
+   ON  = soft tint + coloured border + small solid check dot.
+   OFF = white + neutral border + empty grey circle. */
+.type-pill {
+  font-weight: 600;
+  background: var(--white);
+  border: 1.5px solid #d4c6ba;
+  color: var(--text-muted);
+}
+.type-pill--roaster { --pill-tint: var(--grinder-tint); --pill-ink: #6E4520; }
+.type-pill--cafe    { --pill-tint: var(--sd-blue-tint); --pill-ink: var(--pin-cafe); }
+.type-pill--online  { --pill-tint: #F1EAE1;            --pill-ink: var(--warm-brown); }
+
+.type-pill .pill-dot { width: 14px; height: 14px; border: 1.5px solid #C4B8AC; background: var(--white); }
+
+.type-pill.active,
+.type-pill--roaster.active,
+.type-pill--cafe.active,
+.type-pill--online.active {
+  background: var(--pill-tint);
+  border-color: var(--pill-color);
+  color: var(--pill-ink);
+}
+.type-pill.active .pill-dot { background: var(--pill-color); border-color: var(--pill-color); }
+.type-pill.active .pill-dot::after { left: 3.6px; top: 1px; width: 3.5px; height: 7px; border-color: #fff; border-width: 0 1.75px 1.75px 0; }
+.type-pill.active:hover { background: var(--pill-tint); filter: none; border-color: var(--pill-ink); }
+.type-pill:not(.active):hover { background: #fdf3eb; border-color: #a07860; color: var(--coffee-brown); }

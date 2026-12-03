@@ -2190,9 +2190,15 @@ function loadLocations() {
     }
     allLocations = COFFEE_LOCATIONS;
     allLocations.forEach(location => {
-        if (!location.basicInfo?.onlineOnly) {
-            createMarker(location);
+        if (location.basicInfo?.onlineOnly) return;
+        const c = location.basicInfo?.address?.coordinates;
+        // Missing or 0,0 coordinates would put the pin off the coast of Africa.
+        // validate-data.js blocks pushes with these; this is the runtime backstop.
+        if (!c || !Number.isFinite(c.lat) || !Number.isFinite(c.lng) || (c.lat === 0 && c.lng === 0)) {
+            console.warn('[map] skipping pin with no coordinates:', location.id, location.basicInfo?.name);
+            return;
         }
+        createMarker(location);
     });
     
     // Custom renderer for color-coded clusters
@@ -3402,7 +3408,7 @@ function applyFilters() {
     const nbrFilterActive = !!document.getElementById('filterNeighborhood')?.value;
     const showOnline = !nbrFilterActive
                        && (!document.getElementById('filterOnlineOnly') || document.getElementById('filterOnlineOnly').checked)
-                       && map.getZoom() <= 10;
+                       && (map.getZoom() <= 10 || activeAmenities.size > 0);
     const onlineRoastFilter = document.getElementById('filterRoastStyle')?.value;
     const onlineVisitorFilter = document.getElementById('filterVisitorExp')?.value;
     const onlineCount = showOnline ? allLocations.filter(loc => {
@@ -3419,7 +3425,10 @@ function applyFilters() {
     // count when they're the exclusive result (both Roasters and Cafes filters off).
     const physicalFiltersOn = document.getElementById('filterRoasters')?.checked
                            || document.getElementById('filterCafes')?.checked;
-    updateVisibleCount(physicalFiltersOn ? visibleMarkers.length : onlineCount);
+    // With an amenity/featured filter on, matching online roasters are part of the result set.
+    updateVisibleCount(physicalFiltersOn
+        ? visibleMarkers.length + (activeAmenities.size > 0 ? onlineCount : 0)
+        : onlineCount);
 
     // Card list: show all locations sorted by distance when nearest is active and the
     // user hasn't manually panned/zoomed yet. Once they interact, revert to in-bounds only.
@@ -3678,7 +3687,7 @@ function renderLocationCards(visibleMarkers, suppressOnline = false, forcedOnlin
     const showOnline = !suppressOnline
                        && !nbrFilter
                        && (!document.getElementById('filterOnlineOnly') || document.getElementById('filterOnlineOnly').checked)
-                       && map.getZoom() <= 10;
+                       && (map.getZoom() <= 10 || activeAmenities.size > 0);
     const activeRoastFilter = document.getElementById('filterRoastStyle')?.value;
     const activeVisitorFilter = document.getElementById('filterVisitorExp')?.value;
     const onlineLocations = forcedOnline !== null ? forcedOnline
